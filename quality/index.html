@@ -32,7 +32,7 @@ th{color:#94a3b8;font-weight:600;background:#172033}
   <div class="card"><div class="num" style="color:#ef4444">50%</div><div class="label">研判准确率 · 表态 242 次</div></div>
   <div class="card"><div class="num muted">52%</div><div class="label">对照基线 · 无条件多数类</div></div>
   <div class="card"><div class="num">8%</div><div class="label">回避率 · 中性+分化占比</div></div>
-  <div class="card"><div class="num" style="color:#4ade80">91%</div><div class="label">回述一致率 · 校准触发 172 次</div></div>
+  <div class="card"><div class="num" style="color:#4ade80">91%</div><div class="label">回述一致率 · 校准触发 173 次</div></div>
 </div>
 
 <div class="verdict">研判准确率 <b style="color:#ef4444">50%</b>(表态 242 次 / 回避 8%),对照「无条件多数类」基线 52%:<b class="bad">低于基线 2 个百分点</b>。加权方向分秩相关 0.014(≈无相关)。</div>
@@ -42,8 +42,8 @@ th{color:#94a3b8;font-weight:600;background:#172033}
     <tr><th>板块</th><th>研判准确率</th><th>对/表态</th><th>回避率</th></tr>
     <tr>
       <td><span style="color:#7c3aed">■</span> 半导体</td>
-      <td><b>48%</b></td>
-      <td class="muted">35/73</td>
+      <td><b>47%</b></td>
+      <td class="muted">34/73</td>
       <td class="muted">3%</td>
     </tr>
 <tr>
@@ -54,8 +54,8 @@ th{color:#94a3b8;font-weight:600;background:#172033}
     </tr>
 <tr>
       <td><span style="color:#0d9488">■</span> 创新药</td>
-      <td><b>36%</b></td>
-      <td class="muted">20/55</td>
+      <td><b>38%</b></td>
+      <td class="muted">21/55</td>
       <td class="muted">8%</td>
     </tr>
 <tr>
@@ -89,7 +89,7 @@ th{color:#94a3b8;font-weight:600;background:#172033}
 <tr>
       <td><span style="color:#d97706">■</span> 黄金</td>
       <td><b>91%</b></td>
-      <td class="muted">31/34</td>
+      <td class="muted">32/35</td>
     </tr>
   </table>
 <div class="note">板块方向按设计会被当日 ETF 涨跌硬校准(见 README「板块方向硬校准」),所以这个数测的是<b>校准管线本身有没有 bug</b>,应接近 100%。
@@ -98,9 +98,9 @@ th{color:#94a3b8;font-weight:600;background:#172033}
 
 <div class="section-title">校准后预测 · 影子对照(概率 → 次日 ETF)</div>
 <div class="verdict" style="border-left-color:#ef4444">样本 108 个板块日 / 27 个交易日 ·
-准确率 <b style="color:#ef4444">49%</b>(对 53),对比「事后多数类」56%:
-<b class="bad">低于 7 个百分点</b>。
-Brier <b style="color:#ef4444">0.2606</b>(常数 0.5 基线 0.25,skill -0.043),
+准确率 <b style="color:#ef4444">50%</b>(对 54),对比「事后多数类」55%:
+<b class="bad">低于 5 个百分点</b>。
+Brier <b style="color:#ef4444">0.2612</b>(常数 0.5 基线 0.25,skill -0.045),
 概率自带的校准信息 为负。
 注意模型每天对四个板块都表态(不回避),所以这里没有「回避率」这个退路。</div>
 
@@ -110,19 +110,19 @@ Brier <b style="color:#ef4444">0.2606</b>(常数 0.5 基线 0.25,skill -0.043),
       <td>≤40%</td>
       <td>27</td>
       <td>32%</td>
-      <td>48%</td>
+      <td>52%</td>
     </tr>
 <tr>
       <td>40–48%</td>
       <td>26</td>
       <td>43%</td>
-      <td>42%</td>
+      <td>38%</td>
     </tr>
 <tr>
       <td>48–52%</td>
       <td>44</td>
       <td>50%</td>
-      <td>45%</td>
+      <td>48%</td>
     </tr>
 <tr>
       <td>52–58%</td>
@@ -145,8 +145,8 @@ Brier <b style="color:#ef4444">0.2606</b>(常数 0.5 基线 0.25,skill -0.043),
     <tr>
       <td><span style="color:#7c3aed">■</span> 半导体</td>
       <td>27</td>
-      <td><b>41%</b></td>
-      <td class="muted">11/27</td>
+      <td><b>44%</b></td>
+      <td class="muted">12/27</td>
     </tr>
 <tr>
       <td><span style="color:#0891b2">■</span> 光模块</td>
@@ -198,8 +198,8 @@ Brier <b style="color:#ef4444">0.2606</b>(常数 0.5 基线 0.25,skill -0.043),
 <tr>
       <td>偏强</td>
       <td>12</td>
-      <td><b>33%</b></td>
-      <td class="muted">4/12</td>
+      <td><b>42%</b></td>
+      <td class="muted">5/12</td>
     </tr>
 </table>
 <div class="note">状态取自预测当时的先验 driver(如「普跌 · 下行」)。单边阀的作用应体现在下跌市:那里看多的概率不该被抬高。</div>
@@ -1199,18 +1199,18 @@ Brier <b style="color:#ef4444">0.2606</b>(常数 0.5 基线 0.25,skill -0.043),
     </tr>
 <tr>
       <td>2026-12-03</td>
-      <td><span class="ok">AI 100%</span></td>
-      <td>66</td>
+      <td><span class="badge-kw">关键词</span></td>
+      <td>93</td>
       <td><span class="ok">四板块齐</span></td>
-      <td><b>高8</b></td>
-      <td>0%</td>
+      <td><b>高6</b></td>
+      <td>38%</td>
       <td><span class="warn" title="API 源抓取失败: 华尔街见闻">降级</span></td>
     </tr>
 </table>
 <div class="note">
   信号命中率 = 简讯中命中评分引擎信号(非「未命中明显信号」)的比例。源健康取自当日构建的抓取判定(悬停可看具体问题);2026-09-13 之前的存档无此字段。
   引擎列的百分比为 AI 实际研判覆盖率(2026-10-16 起记录);更早的存档只有「AI 是否曾成功」的布尔标记,不能反映降级。
-  秩相关两种口径:二值方向 ±1 → 0.095,加权方向分 net/total → 0.014(后者才用上幅度信息)。
+  秩相关两种口径:二值方向 ±1 → 0.086,加权方向分 net/total → 0.014(后者才用上幅度信息)。
   事后多数类基线 57%(永远看涨 43%),模型看多倾向 83%。
   无条件基线基于 ETF 全历史 1000 个板块日:次日上涨 48%。
 </div>
