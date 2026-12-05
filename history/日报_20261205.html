@@ -383,7 +383,7 @@
       <label for="historySelect">历史</label>
       <select id="historySelect" onchange="showHistoryDate()"><option value="">选择日期</option></select>
       <button type="button" id="today-btn" onclick="goToday()">今天</button>
-      <span class="src-tag">关键词引擎分类</span>
+      <span class="src-tag">Claude API 分析 + 中文翻译</span>
       <button type="button" class="refresh-btn" onclick="triggerRefresh()" title="手动刷新日报">刷新日报</button>
     </span>
   </div>
@@ -398,14 +398,14 @@
       <a href="#data">数据</a>
       <a href="#matrix">板块矩阵</a>
     </nav>
-    <div class="nav-right"><b>2026-12-05</b>　周六　·　39 条<span class="gen-note">　·　更新 2026-12-05 09:01:19（北京时间）</span></div>
+    <div class="nav-right"><b>2026-12-05</b>　周六　·　39 条<span class="gen-note">　·　更新 2026-12-05 09:11:26（北京时间）</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="market-summary">
     <span class="ms-label">今日复盘</span>
-    <p>本日报聚焦半导体、光模块、创新药、黄金四大赛道，39 条新闻经关键词引擎自动分析生成。</p>
+    <p>台积电亚利桑那厂动工英伟达CEO出席听证会；英伟达内控缺陷和CEO调查事件；费城半导体指数跌<b>7.02%</b>，英伟达等股价下跌；高盛研报预计模拟芯片复苏贯穿2027年AI算力ASIC份额提升；光通信行业并购整合提速；自贸港新药审批提速，Alvotech生物类似药获批；中老铁路发送量创新高金银价格跌幅收窄。</p>
   </div>
 
   <div class="cols">
@@ -416,7 +416,7 @@
       <div class="qsec-top">
         <button type="button" class="sc" data-sector="半导体" data-cat="semi" aria-label="只看半导体新闻" aria-pressed="false">
           <span class="qname">半导体</span>
-          <span class="sc-badges"><span class="badge badge-neutral" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 中性</span><span class="badge badge-bull" title="次日倾向：只由新闻内容研判，未经行情校准">次日 利好</span></span>
+          <span class="sc-badges"><span class="badge badge-mixed" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 分化</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
         </button>
         <span class="qchg num neutral">—</span>
       </div>
@@ -425,7 +425,7 @@
       <div class="qsec-top">
         <button type="button" class="sc" data-sector="光模块" data-cat="optics" aria-label="只看光模块新闻" aria-pressed="false">
           <span class="qname">光模块</span>
-          <span class="sc-badges"><span class="badge badge-neutral" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 中性</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
+          <span class="sc-badges"><span class="badge badge-bull" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利好</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
         </button>
         <span class="qchg num neutral">—</span>
       </div>
@@ -451,9 +451,9 @@
     </div>
     <div class="qstats">
       <div><span>收录</span><b class="num">39</b></div>
-      <div><span>高影响</span><b class="num">2</b></div>
-      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利好</span><b class="num bull">3</b></div>
-      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利空</span><b class="num bear">1</b></div>
+      <div><span>高影响</span><b class="num">6</b></div>
+      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利好</span><b class="num bull">9</b></div>
+      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利空</span><b class="num bear">5</b></div>
     </div>
     <div class="qfoot">涨跌幅为当日收盘口径；板块均值为组内 ETF 的简单平均。点击板块名可只看该板块新闻。</div>
   </aside>
@@ -461,43 +461,43 @@
       <section id="news" class="feed">
     <div class="ph"><h2>要闻</h2><span class="note">事件优先，跨板块选摘</span></div>
     <article class="lead">
-    <h2><i class="flag">重点</i>美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</h2>
-    <div class="meta">创新药 · <span class="bull">利好</span> · 新浪财经 04:16</div>
-    <p>美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</p>
+    <h2><i class="flag">重点</i>特朗普称台积电将追加对美投资1000亿美元 台积电：目前仍是2650亿美元</h2>
+    <div class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经 08:26</div>
+    <p>台积电在特朗普致词后表示，台积电“目前宣布在美投资总额是2650亿美元”。台积电今天举行亚利桑那州厂扩建庆祝典礼暨第5期工程动土典礼。特朗普致词时说：“我们宣布在凤凰城（Phoenix）这里启动占地900英亩的南厂区（South Campus），让台积电在亚利桑那州的总投资达到惊人的，嗯，现在是3650亿美元。”他说：“这笔投资是曼哈顿计划（Manhattan Project）、巴拿马运河（Panama Canal）、胡佛坝（Hoover Dam）、五角大楼（Pentagon）及帝国大厦（Empire State Building）合计的5倍。我会说，这相当不错。”特朗普并未说明这项投资承诺的细节。 台积电先前已经承诺投资2650亿美元。</p>
   </article>
     <article class="top-item">
-      <h3>特朗普称台积电将追加对美投资1000亿美元 台积电：目前仍是2650亿美元</h3>
-      <div class="meta">半导体 · <span class="bull">利好</span> · 新浪财经 08:26</div>
-    </article><article class="top-item">
-      <h3>国际金银跌幅收窄，现货黄金价格跌0.79%，报3703.92美元/盎司；</h3>
-      <div class="meta">黄金 · <span class="bull">利好</span> · 同花顺快讯 21:32</div>
-    </article><article class="top-item">
       <h3>技术迭代带动产业链价值重构 光通信行业并购整合提速</h3>
-      <div class="meta">光模块 · <span class="neutral">中性</span> · 新浪财经 07:35</div>
+      <div class="meta">光模块 · <span class="bull">利好</span> · 新浪财经 07:35</div>
     </article><article class="top-item">
-      <h3>库克、苏姿丰、陈福阳亮相台积电新厂动土典礼</h3>
-      <div class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经 08:37</div>
+      <h3>美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</h3>
+      <div class="meta">创新药 · <span class="bull">利好</span> · 新浪财经 04:16</div>
+    </article><article class="top-item">
+      <h3>开通运营5周年 中老铁路带来这些改变</h3>
+      <div class="meta">黄金 · <span class="neutral">中性</span> · 东方财富 23:04</div>
+    </article><article class="top-item">
+      <h3>英伟达确认推迟提交季度10-Q文件 称内控存在重大缺陷</h3>
+      <div class="meta">半导体 · <span class="bear">利空</span> · 新浪财经 05:53</div>
     </article>
   </section>
       
     </div>
     <aside class="rail">
     <div class="ph"><h2>今日要点</h2><span class="more">AI 研判</span></div>
-    <ul class="points"><li>今日共抓取 39 条新闻，聚焦半导体、光模块、创新药、黄金四大赛道。</li><li>极高影响事件 1 条，高影响 1 条，利好方向 3 条。</li><li>板块概况：半导体(中性, 强冲击, 34条)、创新药(利好, 中冲击, 2条)、黄金(利好, 弱冲击, 2条)、光模块(中性, 弱冲击, 1条)。</li><li>重点关注：国际金银跌幅收窄；黄仁勋下周四出席美国众议院情报委员会闭门听证会；新药获批提速、水产良种热销、通关效率提升…… 自贸港持续释放开放效益（活力中国调研行）。</li></ul>
+    <ul class="points"><li>【半导体】台积电CEO确认对美投资增加1000亿美元</li><li>【半导体】英伟达CEO黄仁勋离职概率预测接近50%</li><li>【半导体】英伟达内控缺陷导致推迟提交10-Q文件</li><li>【半导体】英伟达董事会调查CEO黄仁勋</li><li>【半导体】费城半导体指数日内跌7.02%</li><li>【半导体】英伟达可能推迟提交季度财报</li></ul>
     <div class="ph rail-dist"><h2>当日分布</h2><span class="more">39 条</span></div>
     <div class="mini">
       <h3>情绪<span class="sub">利好 / 利空 / 中性 / 分化</span></h3>
-      <div class="stack"><i class="f-red" style="width:7.69%"></i><i class="f-green" style="width:2.56%"></i><i class="f-g1" style="width:89.74%"></i><i class="f-g2" style="width:0.00%"></i></div>
-    <div class="lgd"><span><i class="f-red"></i>利好<b class="num">3</b></span><span><i class="f-green"></i>利空<b class="num">1</b></span><span><i class="f-g1"></i>中性<b class="num">35</b></span><span><i class="f-g2"></i>分化<b class="num">0</b></span></div>
+      <div class="stack"><i class="f-red" style="width:23.08%"></i><i class="f-green" style="width:12.82%"></i><i class="f-g1" style="width:61.54%"></i><i class="f-g2" style="width:2.56%"></i></div>
+    <div class="lgd"><span><i class="f-red"></i>利好<b class="num">9</b></span><span><i class="f-green"></i>利空<b class="num">5</b></span><span><i class="f-g1"></i>中性<b class="num">24</b></span><span><i class="f-g2"></i>分化<b class="num">1</b></span></div>
     </div>
     <div class="mini">
       <h3>方向<span class="sub">按板块</span></h3>
-      <div class="drow"><span class="dn">半导体</span><span class="db"><i class="f-red" style="width:2.94%"></i><i class="f-green" style="width:2.94%"></i><i class="f-g1" style="width:94.12%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">34</span></div><div class="drow"><span class="dn">光模块</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:100.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">创新药</span><span class="db"><i class="f-red" style="width:50.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:50.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">2</span></div><div class="drow"><span class="dn">黄金</span><span class="db"><i class="f-red" style="width:50.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:50.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">2</span></div>
+      <div class="drow"><span class="dn">半导体</span><span class="db"><i class="f-red" style="width:14.71%"></i><i class="f-green" style="width:14.71%"></i><i class="f-g1" style="width:67.65%"></i><i class="f-g2" style="width:2.94%"></i></span><span class="dt num">34</span></div><div class="drow"><span class="dn">光模块</span><span class="db"><i class="f-red" style="width:100.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:0.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">创新药</span><span class="db"><i class="f-red" style="width:100.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:0.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">2</span></div><div class="drow"><span class="dn">黄金</span><span class="db"><i class="f-red" style="width:50.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:50.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">2</span></div>
     </div>
     <div class="mini">
       <h3>时间窗口<span class="sub">短期 / 中期</span></h3>
-      <div class="stack"><i class="f-g2" style="width:5.13%"></i><i class="f-g1" style="width:94.87%"></i></div>
-    <div class="lgd"><span><i class="f-g2"></i>短期<b class="num">2</b></span><span><i class="f-g1"></i>中期<b class="num">37</b></span></div>
+      <div class="stack"><i class="f-g2" style="width:82.05%"></i><i class="f-g1" style="width:15.38%"></i><i class="f-g2" style="width:2.56%"></i></div>
+    <div class="lgd"><span><i class="f-g2"></i>短期<b class="num">32</b></span><span><i class="f-g1"></i>中期<b class="num">6</b></span><span><i class="f-g2"></i>长期<b class="num">1</b></span></div>
     </div>
   </aside>
   </div>
@@ -508,7 +508,7 @@
         <h2>新闻流</h2>
         <span class="count" id="streamCount">共 <span class="num">39</span> 条 · 按发布时间倒序</span>
       </div>
-      <div class="tabs" id="streamFilter" role="group" aria-label="按板块筛选新闻"><button type="button" class="tab on" data-f="all" aria-pressed="true">全部<b>39</b></button><button type="button" class="tab" data-f="半导体" data-cat="semi" aria-pressed="false">半导体<b>34</b></button><button type="button" class="tab" data-f="光模块" data-cat="optics" aria-pressed="false">光模块<b>1</b></button><button type="button" class="tab" data-f="创新药" data-cat="pharma" aria-pressed="false">创新药<b>2</b></button><button type="button" class="tab" data-f="黄金" data-cat="gold" aria-pressed="false">黄金<b>2</b></button><button type="button" class="tab" data-f="key" aria-pressed="false">高影响<b>2</b></button></div>
+      <div class="tabs" id="streamFilter" role="group" aria-label="按板块筛选新闻"><button type="button" class="tab on" data-f="all" aria-pressed="true">全部<b>39</b></button><button type="button" class="tab" data-f="半导体" data-cat="semi" aria-pressed="false">半导体<b>34</b></button><button type="button" class="tab" data-f="光模块" data-cat="optics" aria-pressed="false">光模块<b>1</b></button><button type="button" class="tab" data-f="创新药" data-cat="pharma" aria-pressed="false">创新药<b>2</b></button><button type="button" class="tab" data-f="黄金" data-cat="gold" aria-pressed="false">黄金<b>2</b></button><button type="button" class="tab" data-f="key" aria-pressed="false">高影响<b>6</b></button></div>
     </div>
     <div class="timeline" id="timeline">
       <div class="grp" data-session="weekend">
@@ -522,7 +522,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 金十数据</span>
         </span>
       </summary>
-      <div class="detail"><p>台积电 said its investment in Arizona remains $265 billion.</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">原文标题</span>TSMC said its investment in Arizona remains $265 b</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p></div>
+      <div class="detail"><p>台积电 said its investment in Arizona remains $265 billion.</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>投资额不变</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“TSMC said its investment in Arizona remains $265 billion.”</li></ul></div><p class="dim">投资额不变</p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">08:46</span>
@@ -532,27 +532,27 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 金十数据 · 2 家报道</span>
         </span>
       </summary>
-      <div class="detail"><p>台积电(TSM.N)表示，其在亚利桑那州的正式投资额仍为2650亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">金十数据</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4950158.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-05/detail-inkazffc495</a></li></ul></div></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>台积电(TSM.N)表示，其在亚利桑那州的正式投资额仍为2650亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>投资额仍2650亿</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“台积电(TSM.N)表示，其在亚利桑那州的正式投资额仍为2650亿美元。”</li></ul></div><p class="dim">投资额仍2650亿</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">金十数据</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4950158.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-05/detail-inkazffc495</a></li></ul></div></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
       <summary>
         <span class="t num">08:37</span>
         <span class="c">
           <span class="title">库克、苏姿丰、陈福阳亮相台积电新厂动土典礼</span>
-          
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+          <span class="summary">台积电举行美国亚利桑纳州Fab21 P5新厂动土典礼，苹果董事会执行董事长库克、AMD CEO苏姿丰、博通执行长陈福阳及高通执行长Cristiano Amon上台致词祝贺时，希望台积电能提供更多产能。台积电于美国时间4日举行Fab21 P5新厂区动土典礼，库克上台致词祝贺时表示，我们很自豪能成为这座晶圆厂的第一个客户，也是最大的客户。苏姿丰表示，我要感谢总统特朗普及其政府对美国半导体产业的大力支持。当然也要感谢台积电，每当我们想要推动一项极具企图心、充满挑战的计划时，台积电总是我们第一个联系的合作伙伴。陈福阳指出，他常常向台积电董事长魏哲家说，希望能取得更多产能，因为博通订单动能相当强劲。</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>台积电举行美国亚利桑纳州Fab21 P5新厂动土典礼，苹果董事会执行董事长库克、AMD CEO苏姿丰、博通执行长陈福阳及高通执行长Cristiano Amon上台致词祝贺时，希望台积电能提供更多产能。台积电于美国时间4日举行Fab21 P5新厂区动土典礼，库克上台致词祝贺时表示，我们很自豪能成为这座晶圆厂的第一个客户，也是最大的客户。苏姿丰表示，我要感谢总统特朗普及其政府对美国半导体产业的大力支持。当然也要感谢台积电，每当我们想要推动一项极具企图心、充满挑战的计划时，台积电总是我们第一个联系的合作伙伴。陈福阳指出，他常常向台积电董事长魏哲家说，希望能取得更多产能，因为博通订单动能相当强劲。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrux4884996.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>台积电举行美国亚利桑纳州Fab21 P5新厂动土典礼，苹果董事会执行董事长库克、AMD CEO苏姿丰、博通执行长陈福阳及高通执行长Cristiano Amon上台致词祝贺时，希望台积电能提供更多产能。台积电于美国时间4日举行Fab21 P5新厂区动土典礼，库克上台致词祝贺时表示，我们很自豪能成为这座晶圆厂的第一个客户，也是最大的客户。苏姿丰表示，我要感谢总统特朗普及其政府对美国半导体产业的大力支持。当然也要感谢台积电，每当我们想要推动一项极具企图心、充满挑战的计划时，台积电总是我们第一个联系的合作伙伴。陈福阳指出，他常常向台积电董事长魏哲家说，希望能取得更多产能，因为博通订单动能相当强劲。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（产能能否满足需求）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>客户需求强劲</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“库克上台致词祝贺时表示，我们很自豪能成为这座晶圆厂的第一个客户，也是最大的客户。”</li></ul></div><p class="dim">客户需求强劲</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrux4884996.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item high" data-sector="半导体" data-tier="high">
       <summary>
         <span class="t num">08:26</span>
         <span class="c">
           <span class="title">特朗普称台积电将追加对美投资1000亿美元 台积电：目前仍是2650亿美元</span>
           <span class="summary">台积电在特朗普致词后表示，台积电“目前宣布在美投资总额是2650亿美元”。台积电今天举行亚利桑那州厂扩建庆祝典礼暨第5期工程动土典礼。特朗普致词时说：“我们宣布在凤凰城（Phoenix）这里启动占地900英亩的南厂区（South Campus），让台积电在亚利桑那州的总投资达到惊人的，嗯，现在是3650亿美元。”他说：“这笔投资是曼哈顿计划（Manhattan Project）、巴拿马运河（Panama Canal）、胡佛坝（Hoover Dam）、五角大楼（Pentagon）及帝国大厦（Empire State Building）合计的5倍。我会说，这相当不错。”特朗普并未说明这项投资承诺的细节。 台积电先前已经承诺投资2650亿美元。</span>
-          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>台积电在特朗普致词后表示，台积电“目前宣布在美投资总额是2650亿美元”。台积电今天举行亚利桑那州厂扩建庆祝典礼暨第5期工程动土典礼。特朗普致词时说：“我们宣布在凤凰城（Phoenix）这里启动占地900英亩的南厂区（South Campus），让台积电在亚利桑那州的总投资达到惊人的，嗯，现在是3650亿美元。”他说：“这笔投资是曼哈顿计划（Manhattan Project）、巴拿马运河（Panama Canal）、胡佛坝（Hoover Dam）、五角大楼（Pentagon）及帝国大厦（Empire State Building）合计的5倍。我会说，这相当不错。”特朗普并未说明这项投资承诺的细节。 台积电先前已经承诺投资2650亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>扩产信号·利好(+40分)</li><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“总投资”</li><li>“计划”</li></ul></div><p class="dim">扩产·利好(40)+传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrux4875614.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>台积电在特朗普致词后表示，台积电“目前宣布在美投资总额是2650亿美元”。台积电今天举行亚利桑那州厂扩建庆祝典礼暨第5期工程动土典礼。特朗普致词时说：“我们宣布在凤凰城（Phoenix）这里启动占地900英亩的南厂区（South Campus），让台积电在亚利桑那州的总投资达到惊人的，嗯，现在是3650亿美元。”他说：“这笔投资是曼哈顿计划（Manhattan Project）、巴拿马运河（Panama Canal）、胡佛坝（Hoover Dam）、五角大楼（Pentagon）及帝国大厦（Empire State Building）合计的5倍。我会说，这相当不错。”特朗普并未说明这项投资承诺的细节。 台积电先前已经承诺投资2650亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%（未来投资可能变化）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>台积电澄清投资未追加</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“台积电在特朗普致词后表示，台积电“目前宣布在美投资总额是2650亿美元”。”</li></ul></div><p class="dim">台积电澄清投资未追加</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrux4875614.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">08:08</span>
@@ -562,7 +562,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>在本周多场听证会中，英伟达CEO黄仁勋遭遇了国会议员尖锐的质询。预测市场合约定价显示，黄仁勋此次重返英伟达很可能只是暂时的。他在3月前再度离职的概率为‌三分之一‌，而到2028年前离职的概率升至接近‌50%‌。不过，黄仁勋一直试图平息任何关于公司在没有他领导之下未来的讨论，他在回归后告诉员工，英伟达不需要继任计划。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrva8328110.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>在本周多场听证会中，英伟达CEO黄仁勋遭遇了国会议员尖锐的质询。预测市场合约定价显示，黄仁勋此次重返英伟达很可能只是暂时的。他在3月前再度离职的概率为‌三分之一‌，而到2028年前离职的概率升至接近‌50%‌。不过，黄仁勋一直试图平息任何关于公司在没有他领导之下未来的讨论，他在回归后告诉员工，英伟达不需要继任计划。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>长期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（预测准确性未知）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>CEO离职预测</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“预测市场合约定价显示，黄仁勋在3月前再度离职的概率为三分之一，而到2028年前离职的概率升至接近50%。”</li></ul></div><p class="dim">CEO离职预测</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrva8328110.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">07:53</span>
@@ -572,17 +572,17 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国议员公布了英伟达首席执行官黄仁勋周二闭门作证的记录。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrvm5188376.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item quiet" data-sector="光模块" data-tier="quiet">
+      <div class="detail"><p>美国议员公布了英伟达首席执行官黄仁勋周二闭门作证的记录。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>作证记录公布</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“美国议员公布了英伟达首席执行官黄仁勋周二闭门作证的记录。”</li></ul></div><p class="dim">作证记录公布</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrvm5188376.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item high" data-sector="光模块" data-tier="high">
       <summary>
         <span class="t num">07:35</span>
         <span class="c">
           <span class="title">技术迭代带动产业链价值重构 光通信行业并购整合提速</span>
-          
-          <span class="meta">光模块 · <span class="neutral">中性</span> · 新浪财经</span>
+          <span class="summary">剑桥科技拟以15.2亿元入股苏州鼎芯，豪威集团拟以84.29亿元收购镭芯光电99.1671%股份……光通信行业的并购整合持续提速。记者梳理发现，随着AI算力对光互连需求快速增长，光芯片市场爆发，磷化铟成为AI算力产业链最紧缺的上游材料之一。在此背景下，国内外光通信公司纷纷通过投资、并购等方式，加快向产业链上游布局。与此同时，新玩家也在跨界进入，带动产业链整合提速。（上证报）</span>
+          <span class="meta">光模块 · <span class="bull">利好</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>剑桥科技拟以15.2亿元入股苏州鼎芯，豪威集团拟以84.29亿元收购镭芯光电99.1671%股份……光通信行业的并购整合持续提速。记者梳理发现，随着AI算力对光互连需求快速增长，光芯片市场爆发，磷化铟成为AI算力产业链最紧缺的上游材料之一。在此背景下，国内外光通信公司纷纷通过投资、并购等方式，加快向产业链上游布局。与此同时，新玩家也在跨界进入，带动产业链整合提速。（上证报）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">受影响公司</span>剑桥科技</p><p><span class="dl">关联标的</span>剑桥科技(603083)</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrvm5176740.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>剑桥科技拟以15.2亿元入股苏州鼎芯，豪威集团拟以84.29亿元收购镭芯光电99.1671%股份……光通信行业的并购整合持续提速。记者梳理发现，随着AI算力对光互连需求快速增长，光芯片市场爆发，磷化铟成为AI算力产业链最紧缺的上游材料之一。在此背景下，国内外光通信公司纷纷通过投资、并购等方式，加快向产业链上游布局。与此同时，新玩家也在跨界进入，带动产业链整合提速。（上证报）</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">受影响公司</span>剑桥科技</p><p><span class="dl">关联标的</span>剑桥科技(603083)</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>并购整合加速</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“光通信行业的并购整合持续提速。”</li></ul></div><p class="dim">并购整合加速</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrvm5176740.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">07:34</span>
@@ -592,7 +592,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>民主党人要求美国国务卿鲁比奥分享3月关于英伟达首席执行官黄仁勋的备忘录。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrve5085924.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>民主党人要求美国国务卿鲁比奥分享3月关于英伟达首席执行官黄仁勋的备忘录。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%（结果未知）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>政治事件</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“民主党人要求美国国务卿鲁比奥分享3月关于英伟达首席执行官黄仁勋的备忘录。”</li></ul></div><p class="dim">政治事件</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrve5085924.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">07:33</span>
@@ -602,17 +602,17 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>Solidigm（SK海力士在美国的附属公司）在一份声明中表示，公司正在“探索在全球潜在地点建设NAND存储芯片晶圆厂的方案”。与此同时，SK海力士在另一份单独的声明中表示，其子公司正在审查多种选项以扩大产能。双方均表示，目前尚未确认任何具体计划。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrvm5175294.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>Solidigm（SK海力士在美国的附属公司）在一份声明中表示，公司正在“探索在全球潜在地点建设NAND存储芯片晶圆厂的方案”。与此同时，SK海力士在另一份单独的声明中表示，其子公司正在审查多种选项以扩大产能。双方均表示，目前尚未确认任何具体计划。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（地点和计划未定）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>扩产探索中</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“Solidigm正在探索在全球潜在地点建设NAND存储芯片晶圆厂的方案。”</li></ul></div><p class="dim">扩产探索中</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrvm5175294.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">07:27</span>
         <span class="c">
           <span class="title">美国总统特朗普：黄仁勋将有更好的芯片推出。</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国总统特朗普：黄仁勋将有更好的芯片推出。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrve5082906.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国总统特朗普：黄仁勋将有更好的芯片推出。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>利好评论</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“黄仁勋将有更好的芯片推出”</li></ul></div><p class="dim">利好评论</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrve5082906.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">06:56</span>
@@ -622,7 +622,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经 · 2 家报道</span>
         </span>
       </summary>
-      <div class="detail"><p>黄仁勋下周四出席美国众议院情报委员会闭门听证会</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">财联社</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://www.cls.cn/detail/2553725" target="_blank" rel="noopener">cls.cn/detail/2553725</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrux4812117.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>黄仁勋下周四出席美国众议院情报委员会闭门听证会</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>CEO出席听证</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“英伟达CEO黄仁勋将于12月10日出席美国众议院情报委员会闭门听证会。”</li></ul></div><p class="dim">CEO出席听证</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">财联社</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://www.cls.cn/detail/2553725" target="_blank" rel="noopener">cls.cn/detail/2553725</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazrux4812117.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">06:24</span>
@@ -632,7 +632,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国能源部长赖特表示，黄仁勋离开英伟达时其安全许可已被撤销，黄仁勋不太可能重新获得安全许可。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmph5183198.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国能源部长赖特表示，黄仁勋离开英伟达时其安全许可已被撤销，黄仁勋不太可能重新获得安全许可。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>许可撤销</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“黄仁勋不太可能重新获得安全许可”</li></ul></div><p class="dim">许可撤销</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmph5183198.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">06:20</span>
@@ -642,8 +642,8 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>美国会议员“围猎”黄仁勋，网友嘲讽：“他们看起来很像一群文盲”</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261205/c682574114.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>美国会议员“围猎”黄仁勋，网友嘲讽：“他们看起来很像一群文盲”</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>50%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>听证会事件</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“他们看起来很像一群文盲”</li></ul></div><p class="dim">听证会事件</p><p><a class="src" href="https://news.10jqka.com.cn/20261205/c682574114.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details></div><div class="scol"><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">06:04</span>
         <span class="c">
@@ -652,28 +652,28 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达股价盘后跌幅收窄至0.9%，此前一度跌3.3%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpe8397951.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details></div><div class="scol"><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <div class="detail"><p>英伟达股价盘后跌幅收窄至0.9%，此前一度跌3.3%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情复述</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“股价盘后跌幅收窄至0.9%”</li></ul></div><p class="dim">行情复述</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpe8397951.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
       <summary>
         <span class="t num">05:55</span>
         <span class="c">
           <span class="title">新药获批提速、水产良种热销、通关效率提升…… 自贸港持续释放开放效益（活力中国调研行）</span>
           
-          <span class="meta">创新药 · <span class="neutral">中性</span> · 东方财富</span>
+          <span class="meta">创新药 · <span class="bull">利好</span> · 东方财富</span>
         </span>
       </summary>
-      <div class="detail"><p>新药获批提速、水产良种热销、通关效率提升…… 自贸港持续释放开放效益（活力中国调研行）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.eastmoney.com/news/11362,202612053948173178.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>新药获批提速、水产良种热销、通关效率提升…… 自贸港持续释放开放效益（活力中国调研行）</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">受影响公司</span>先声药业</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“一款海外创新药，从引进国内到注册获批要多久？答案通常是3至5年。海南海口国家高新区药谷工业园区里的先声药业，却给出令人惊喜的回答：1年5个月。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.eastmoney.com/news/11362,202612053948173178.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
+    </details><details class="item high" data-sector="半导体" data-tier="high">
       <summary>
         <span class="t num">05:53</span>
         <span class="c">
           <span class="title">英伟达确认推迟提交季度10-Q文件 称内控存在重大缺陷</span>
-          
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经 · 2 家报道</span>
+          <span class="summary">英伟达确认推迟提交季度10-Q文件。发现财务报告内部控制（ICFR）存在重大缺陷，高级管理层未能确立适当的高层管理基调，公司未能设计和维持有效的内部控制环境，上</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 新浪财经 · 2 家报道</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达确认推迟提交季度10-Q文件 称内控存在重大缺陷</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">同花顺快讯</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://news.10jqka.com.cn/20261205/c682573608.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261205/c682573608.shtml</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5243027.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>英伟达确认推迟提交季度10-Q文件 称内控存在重大缺陷</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>内控缺陷</li><li>推迟提交</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“英伟达确认推迟提交季度10-Q文件 称内控存在重大缺陷”</li></ul></div><p class="dim">内控缺陷；推迟提交</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">同花顺快讯</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://news.10jqka.com.cn/20261205/c682573608.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261205/c682573608.shtml</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5243027.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item high" data-sector="半导体" data-tier="high">
       <summary>
         <span class="t num">05:52</span>
         <span class="c">
@@ -682,17 +682,17 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达董事会就利益冲突问题调查CEO黄仁勋。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmnz4905584.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>英伟达董事会就利益冲突问题调查CEO黄仁勋。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>CEO调查</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“英伟达董事会就利益冲突问题调查CEO黄仁勋”</li></ul></div><p class="dim">CEO调查</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmnz4905584.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">05:51</span>
         <span class="c">
           <span class="title">英伟达股价盘后下跌2.9%，此前该公司推迟提交10-Q季度报告。</span>
           
-          <span class="meta">半导体 · <span class="bear">利空</span> · 新浪财经 · 2 家报道</span>
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经 · 2 家报道</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达股价盘后下跌2.9%，此前该公司推迟提交10-Q季度报告。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利空(-36分·板块行情走弱)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“下跌”</li></ul></div><p class="dim">行情·利空(36·板块行情走弱)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">同花顺快讯</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://news.10jqka.com.cn/20261204/c682572381.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261204/c682572381.shtml</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5242234.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>英伟达股价盘后下跌2.9%，此前该公司推迟提交10-Q季度报告。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情复述</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“股价盘后下跌2.9%”</li></ul></div><p class="dim">行情复述</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">同花顺快讯</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://news.10jqka.com.cn/20261204/c682572381.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261204/c682572381.shtml</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5242234.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">05:50</span>
@@ -702,7 +702,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达(NVDA.O)：上述重大缺陷并未导致公司此前发布的历史合并财务报表出现错报。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmnz4904348.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>英伟达(NVDA.O)：上述重大缺陷并未导致公司此前发布的历史合并财务报表出现错报。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>未导致错报</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“上述重大缺陷并未导致公司此前发布的历史合并财务报表出现错报”</li></ul></div><p class="dim">未导致错报</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmnz4904348.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">05:47</span>
@@ -712,27 +712,27 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达指出其内部控制存在重大缺陷。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5239626.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>英伟达指出其内部控制存在重大缺陷。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>内控缺陷</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“英伟达指出其内部控制存在重大缺陷”</li></ul></div><p class="dim">内控缺陷</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5239626.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">05:46</span>
         <span class="c">
           <span class="title">英伟达官宣推迟提交10-Q文件。</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达官宣推迟提交10-Q文件。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5239051.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item key" data-sector="创新药" data-tier="key">
+      <div class="detail"><p>英伟达官宣推迟提交10-Q文件。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>推迟提交</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“英伟达官宣推迟提交10-Q文件”</li></ul></div><p class="dim">推迟提交</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazmpp5239051.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item high" data-sector="创新药" data-tier="high">
       <summary>
         <span class="t num">04:16</span>
         <span class="c">
-          <span class="title"><i class="flag sm">重点</i>美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</span>
+          <span class="title">美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</span>
           
           <span class="meta">创新药 · <span class="bull">利好</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>极高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>临床信号·利好(+120分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“FDA批准”</li></ul></div><p class="dim">临床·利好(120)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffk5265988.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>75%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>单一公司事件</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“美国FDA批准Alvotech的AVT03生物类似药，对应Prolia和Xgeva。”</li></ul></div><p class="dim">单一公司事件</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffk5265988.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">04:01</span>
@@ -742,17 +742,17 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>特朗普：台积电投资额现为3650亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4984722.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>特朗普：台积电投资额现为3650亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“特朗普：台积电投资额现为3650亿美元。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4984722.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item high" data-sector="半导体" data-tier="high">
       <summary>
         <span class="t num">04:01</span>
         <span class="c">
           <span class="title">台积电CEO确认计划将对美投资增加1000亿美元。</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经 · 2 家报道</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经 · 2 家报道</span>
         </span>
       </summary>
-      <div class="detail"><p>台积电CEO确认计划将对美投资增加1000亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">财联社</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://www.cls.cn/detail/2553721" target="_blank" rel="noopener">cls.cn/detail/2553721</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4984677.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>台积电CEO确认计划将对美投资增加1000亿美元。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%（具体计划细节未公布）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>CEO确认投资增1000亿</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“台积电CEO确认计划将对美投资增加1000亿美元。”</li></ul></div><p class="dim">CEO确认投资增1000亿</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">财联社</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://www.cls.cn/detail/2553721" target="_blank" rel="noopener">cls.cn/detail/2553721</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4984677.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">02:29</span>
@@ -762,7 +762,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国总统特朗普：荣幸能与台积电董事长一起出席仪式。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4951007.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国总统特朗普：荣幸能与台积电董事长一起出席仪式。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“美国总统特朗普：荣幸能与台积电董事长一起出席仪式。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4951007.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">02:27</span>
@@ -772,7 +772,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国总统特朗普：即将抵达亚利桑那州参加台积电活动。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4950414.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国总统特朗普：即将抵达亚利桑那州参加台积电活动。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“美国总统特朗普：即将抵达亚利桑那州参加台积电活动。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4950414.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details></div><div class="scol"><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">02:25</span>
@@ -782,7 +782,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>苹果执行董事长库克在台积电亚利桑那州活动上发表讲话。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4949740.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>苹果执行董事长库克在台积电亚利桑那州活动上发表讲话。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“苹果执行董事长库克在台积电亚利桑那州活动上发表讲话。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffc4949740.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">02:20</span>
@@ -792,7 +792,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国众议院Meeks：2027年还将要求英伟达CEO黄仁勋和总法务Teter出席听证会。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffp8586576.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国众议院Meeks：2027年还将要求英伟达CEO黄仁勋和总法务Teter出席听证会。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“美国众议院Meeks：2027年还将要求英伟达CEO黄仁勋和总法务Teter出席听证会。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffp8586576.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">02:19</span>
@@ -802,7 +802,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>台积电：苹果执行董事长库克、博通首席执行官陈福阳、高通首席执行官安蒙、AMD 首席执行官苏姿丰将出席台积电亚利桑那州举办的特朗普相关活动。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffk5229315.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>台积电：苹果执行董事长库克、博通首席执行官陈福阳、高通首席执行官安蒙、AMD 首席执行官苏姿丰将出席台积电亚利桑那州举办的特朗普相关活动。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“台积电：苹果执行董事长库克、博通首席执行官陈福阳、高通首席执行官安蒙、AMD首席执行官苏姿丰将出席台积电亚利桑那州举办的特朗普相关活动。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-05/detail-inkazffk5229315.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">01:55</span>
@@ -812,27 +812,27 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>黄仁勋辞职后，其安全许可被撤销</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261205/c682573367.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+      <div class="detail"><p>黄仁勋辞职后，其安全许可被撤销</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">受影响公司</span>英伟达</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%（许可撤销对英伟达的实际影响有限）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“黄仁勋从英伟达离职后，他的安全许可被撤销。”</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261205/c682573367.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">00:27</span>
         <span class="c">
           <span class="title">英伟达可能推迟提交季度财报</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达可能推迟提交季度财报</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±5分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“据报道”</li></ul></div><p class="dim">传闻·中性(5)</p><p><a class="src" href="https://news.10jqka.com.cn/20261205/c682573237.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+      <div class="detail"><p>英伟达可能推迟提交季度财报</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">受影响公司</span>英伟达</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%（延迟提交尚未最终确定）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>财报延迟可能利空</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“英伟达可能推迟提交季度财报。”</li></ul></div><p class="dim">财报延迟可能利空</p><p><a class="src" href="https://news.10jqka.com.cn/20261205/c682573237.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">23:16</span>
         <span class="c">
           <span class="title">费城半导体指数日内跌7%</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>费城半导体指数日内跌7%</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682573008.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+      <div class="detail"><p>费城半导体指数日内跌7%</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>板块大跌</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“费城半导体指数日内跌7.02%。”</li></ul></div><p class="dim">板块大跌</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682573008.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
     </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
       <summary>
         <span class="t num">23:04</span>
@@ -842,17 +842,17 @@
           <span class="meta">黄金 · <span class="neutral">中性</span> · 东方财富</span>
         </span>
       </summary>
-      <div class="detail"><p>开通运营5周年 中老铁路带来这些改变</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.eastmoney.com/news/11219,202612043948103752.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
+      <div class="detail"><p>开通运营5周年 中老铁路带来这些改变</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%（无直接关联黄金）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>事件积极</li><li>影响有限</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“累计发送旅客超8200万人次、货物超9600万吨。”</li></ul></div><p class="dim">事件积极；影响有限</p><p><a class="src" href="https://finance.eastmoney.com/news/11219,202612043948103752.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">22:33</span>
         <span class="c">
           <span class="title">费城半导体指数盘初跌5.23%，现报9478点。</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>费城半导体指数盘初跌5.23%，现报9478点。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572701.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+      <div class="detail"><p>费城半导体指数盘初跌5.23%，现报9478点。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>板块大跌</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“费城半导体指数盘初跌5.23%。”</li></ul></div><p class="dim">板块大跌</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572701.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">21:55</span>
@@ -862,47 +862,47 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>白宫官员透露黄仁勋今天不会出席特朗普在亚利桑那州关于台积电的活动</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572355.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+      <div class="detail"><p>白宫官员透露黄仁勋今天不会出席特朗普在亚利桑那州关于台积电的活动</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">受影响公司</span>英伟达</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>事件影响有限</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“白宫官员透露，英伟达CEO黄仁勋今天不会出席特朗普在亚利桑那州关于台积电的活动”</li></ul></div><p class="dim">事件影响有限</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572355.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">21:42</span>
         <span class="c">
           <span class="title">特朗普称，英伟达下一代芯片远优于Blackwell。</span>
           
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>特朗普称，英伟达下一代芯片远优于Blackwell。（财联社）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572217.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
-    </details><details class="item normal" data-sector="黄金" data-tier="normal">
+      <div class="detail"><p>特朗普称，英伟达下一代芯片远优于Blackwell。（财联社）</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">受影响公司</span>英伟达</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（言论未获官方证实）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>言论利好</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“特朗普称，英伟达下一代芯片远优于Blackwell”</li></ul></div><p class="dim">言论利好</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572217.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
       <summary>
         <span class="t num">21:32</span>
         <span class="c">
           <span class="title">国际金银跌幅收窄，现货黄金价格跌0.79%，报3703.92美元/盎司；</span>
-          <span class="summary">现货白银价格跌2.00%，报44.98美元/盎司。</span>
+          
           <span class="meta">黄金 · <span class="bull">利好</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>国际金银跌幅收窄，现货黄金价格跌0.79%，报3703.92美元/盎司；现货白银价格跌2.00%，报44.98美元/盎司。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>价格信号·利好(+30分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“现货白银”</li></ul></div><p class="dim">价格·利好(30)</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572055.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>国际金银跌幅收窄，现货黄金价格跌0.79%，报3703.92美元/盎司；现货白银价格跌2.00%，报44.98美元/盎司。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（趋势可能短暂）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>跌幅收窄</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“国际金银跌幅收窄，现货黄金价格跌0.79%，报3703.92美元/盎司；现货白银价格跌2.00%，报44.98美元/盎司。”</li></ul></div><p class="dim">跌幅收窄</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682572055.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
       <summary>
         <span class="t num">20:57</span>
         <span class="c">
           <span class="title">高盛：模拟芯片复苏有望贯穿2027年 工业需求将领跑汽车需求</span>
-          
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
+          <span class="summary">高盛12月3日发布研报指出，模拟芯片出货量自今年4月以来持续高于长期趋势水平，截至9月，其三个月平均出货量已较趋势水平高约13%。该行预计，工业需求复苏、AI基</span>
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>高盛：模拟芯片复苏有望贯穿2027年 工业需求将领跑汽车需求</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“有望”</li></ul></div><p class="dim">传闻·中性(10)；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682571419.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>高盛：模拟芯片复苏有望贯穿2027年 工业需求将领跑汽车需求</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">受影响公司</span>德州仪器、恩智浦、安森美</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（需求预测可能变化）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>评级调整</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“高盛将拥有充足自有产能的德州仪器评级由卖出上调至中性，同时考虑到汽车需求疲软等因素，将恩智浦评级由买入下调至中性，并将面临供应约束及成本压力的安森美评级由中性下调至中性”</li></ul></div><p class="dim">评级调整</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682571419.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
       <summary>
         <span class="t num">20:07</span>
         <span class="c">
           <span class="title">高盛：AI算力竞争格局生变 ASIC份额与CPU重要性有望提升</span>
-          
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 同花顺快讯</span>
+          <span class="summary">高盛12月3日发布研报预计，未来两年ASIC在AI算力市场的份额将进一步提升。2026年至2028年，英伟达产品对应的年度AI数据中心部署规模将由约14GW增至</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 同花顺快讯</span>
         </span>
       </summary>
-      <div class="detail"><p>高盛：AI算力竞争格局生变 ASIC份额与CPU重要性有望提升</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“有望”</li></ul></div><p class="dim">传闻·中性(10)；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682568418.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+      <div class="detail"><p>高盛：AI算力竞争格局生变 ASIC份额与CPU重要性有望提升</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">受影响公司</span>英伟达、博通、联发科、AMD、英特尔</p><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（预测可能有偏差）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>研报预期增长</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“高盛预计，未来两年ASIC在AI算力市场的份额将进一步提升。2026年至2028年，英伟达产品对应的年度AI数据中心部署规模将由约14GW增至22GW，博通将由5GW增至20GW，联发科则由约0.4GW增至11GW”</li></ul></div><p class="dim">研报预期增长</p><p><a class="src" href="https://news.10jqka.com.cn/20261204/c682568418.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
     </details></div></div>
     </div>
       <div class="stream-empty" id="streamEmpty" hidden>今日暂无入选新闻</div>
@@ -951,7 +951,7 @@
       <div class="vtitle">冲击热力图 <span>板块 × 影响等级</span></div>
       <table class="heat">
     <thead><tr><th></th><th>低</th><th>中</th><th>高</th><th>极高</th></tr></thead>
-    <tbody><tr><th>半导体</th><td style="background:rgba(222,4,34,0.65);color:#fff">33</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>光模块</th><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>创新药</th><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td></tr><tr><th>黄金</th><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr></tbody>
+    <tbody><tr><th>半导体</th><td style="background:rgba(222,4,34,0.65);color:#fff">27</td><td style="background:rgba(222,4,34,0.10);color:var(--ink)">3</td><td style="background:rgba(222,4,34,0.12);color:var(--ink)">4</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>光模块</th><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>创新药</th><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.05);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>黄金</th><td style="background:rgba(222,4,34,0.08);color:var(--ink)">2</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr></tbody>
   </table>
     </div>
   </section>
@@ -961,16 +961,16 @@
     <div class="matrix-scroll">
       <table>
         <thead><tr><th>板块</th><th>冲击</th><th>今日复盘</th><th>次日倾向</th><th>新闻</th><th>传导逻辑</th><th>关联标的</th></tr></thead>
-        <tbody><tr><td class="mx-name">半导体</td><td class="shock-strong">强</td><td class="dir-flat">中性</td><td class="dir-bull">利好</td><td class="num">34</td><td class="logic">半导体板块34条新闻，方向以中性为主</td><td class="num tickers">中芯国际、北方华创、中微公司</td></tr>
+        <tbody><tr><td class="mx-name">半导体</td><td class="shock-strong">强</td><td class="dir-mixed">分化</td><td class="dir-flat">中性</td><td class="num">34</td><td class="logic">半导体板块34条新闻，方向以分化为主</td><td class="num tickers">中芯国际、北方华创、中微公司</td></tr>
 <tr><td class="mx-name">创新药</td><td class="shock-mid">中</td><td class="dir-bull">利好</td><td class="dir-bull">利好</td><td class="num">2</td><td class="logic">创新药板块2条新闻，方向以利好为主</td><td class="num tickers">百济神州、药明康德、恒瑞医药</td></tr>
-<tr><td class="mx-name">黄金</td><td class="shock-weak">弱</td><td class="dir-bull">利好</td><td class="dir-flat">中性</td><td class="num">2</td><td class="logic">黄金板块2条新闻，方向以利好为主。关注：国际金银跌幅收窄；国际金银跌幅收窄，现货黄金价格跌0.79%，报3703.92美</td><td class="num tickers">紫金矿业、山东黄金、中金黄金</td></tr>
-<tr><td class="mx-name">光模块</td><td class="shock-weak">弱</td><td class="dir-flat">中性</td><td class="dir-flat">中性</td><td class="num">1</td><td class="logic">光模块板块1条新闻，方向以中性为主</td><td class="num tickers">剑桥科技(603083)</td></tr></tbody>
+<tr><td class="mx-name">光模块</td><td class="shock-mid">中</td><td class="dir-bull">利好</td><td class="dir-flat">中性</td><td class="num">1</td><td class="logic">光模块板块1条新闻，方向以利好为主</td><td class="num tickers">剑桥科技(603083)</td></tr>
+<tr><td class="mx-name">黄金</td><td class="shock-weak">弱</td><td class="dir-bull">利好</td><td class="dir-flat">中性</td><td class="num">2</td><td class="logic">黄金板块2条新闻，方向以利好为主。关注：开通运营5周年 中老铁路带来这些改变；12月2日，中老铁路开通运营满5年。投入运</td><td class="num tickers">紫金矿业、山东黄金、中金黄金</td></tr></tbody>
       </table>
     </div>
   </section>
 
   <footer class="foot">
-    基于多源财经 API 自动抓取 · 关键词引擎自动分类 · 每天更新（含周末）<br>
+    基于多源财经 API 自动抓取 · Claude API 智能分析 + 中文翻译 · 每天更新（含周末）<br>
     监控范围：半导体 / 光模块 / 创新药 / 黄金 &nbsp;|&nbsp; 包含韩国及美股半导体市场<br>
     <strong>免责声明：</strong>基于公开信息自动整理，不构成投资建议。股市有风险，投资需谨慎。
   </footer>
@@ -982,7 +982,7 @@ const REFRESH_URL = "https://1384887796-0ww1bkypy1.ap-guangzhou.tencentscf.com";
 // 勿在此写死密钥: 该值会被内联进公开页面,等同于直接发布
 const REFRESH_SECRET = "8d12ca84cba6f339f17425e8";
 const BASE = window.BASE || '';
-const PAGE_GENERATED_AT = "2026-12-05T01:01:19.491Z";
+const PAGE_GENERATED_AT = "2026-12-05T01:11:26.902Z";
 const PHASE_CN = { fetch: '抓取新闻', analyze: 'AI 分析', 'analyze-kw': '关键词引擎', chart: '图表数据', write: '写入文件', commit: '提交 git', push: '推送 git', cloud: '云端构建', done: '完成', skipped: '空报告,跳过推送', error: '失败' };
 let refreshStartedAt = 0;
 let refreshTimer = null;
