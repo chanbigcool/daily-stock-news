@@ -383,7 +383,7 @@
       <label for="historySelect">历史</label>
       <select id="historySelect" onchange="showHistoryDate()"><option value="">选择日期</option></select>
       <button type="button" id="today-btn" onclick="goToday()">今天</button>
-      <span class="src-tag">Claude API 分析 + 中文翻译</span>
+      <span class="src-tag">关键词引擎分类</span>
       <button type="button" class="refresh-btn" onclick="triggerRefresh()" title="手动刷新日报">刷新日报</button>
     </span>
   </div>
@@ -398,14 +398,14 @@
       <a href="#data">数据</a>
       <a href="#matrix">板块矩阵</a>
     </nav>
-    <div class="nav-right"><b>2026-12-19</b>　周六　·　17 条<span class="gen-note">　·　更新 2026-12-19 09:09:20（北京时间）</span></div>
+    <div class="nav-right"><b>2026-12-19</b>　周六　·　27 条<span class="gen-note">　·　更新 2026-12-19 12:30:52（北京时间）</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="market-summary">
     <span class="ms-label">今日复盘</span>
-    <p>半导体企业并购活跃，芯片成本推动下游调价；英伟达要求审查下游客户可能导致部分芯片交付延迟；贝朗医疗FDA召回低容量血液管路产品；黄金ETF平均跌<b>-0.4%</b>，SPDR持仓增加14.245吨。</p>
+    <p>本日报聚焦半导体、光模块、创新药、黄金四大赛道，27 条新闻经关键词引擎自动分析生成。</p>
   </div>
 
   <div class="cols">
@@ -444,7 +444,7 @@
       <div class="qsec-top">
         <button type="button" class="sc" data-sector="半导体" data-cat="semi" aria-label="只看半导体新闻" aria-pressed="false">
           <span class="qname">半导体</span>
-          <span class="sc-badges"><span class="badge badge-bull" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利好</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
+          <span class="sc-badges"><span class="badge badge-bull" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利好</span><span class="badge badge-bull" title="次日倾向：只由新闻内容研判，未经行情校准">次日 利好</span></span>
         </button>
         <span class="qchg num bull">+0.07%</span>
       </div>
@@ -471,17 +471,17 @@
       <div class="qsec-top">
         <button type="button" class="sc" data-sector="黄金" data-cat="gold" aria-label="只看黄金新闻" aria-pressed="false">
           <span class="qname">黄金</span>
-          <span class="sc-badges"><span class="badge badge-bull" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利好</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
+          <span class="sc-badges"><span class="badge badge-bear" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利空</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
         </button>
         <span class="qchg num bear">−0.43%</span>
       </div>
       <div class="qetf" title="黄金ETF华安 518880 · 净值 7.523"><span class="qcode num">518880</span><span class="qetf-name">黄金ETF华安</span><span class="qchg num bear">−0.45%</span></div><div class="qetf" title="黄金ETF易方达 159934 · 净值 7.860"><span class="qcode num">159934</span><span class="qetf-name">黄金ETF易方达</span><span class="qchg num bear">−0.43%</span></div><div class="qetf" title="黄金ETF国泰 518800 · 净值 7.887"><span class="qcode num">518800</span><span class="qetf-name">黄金ETF国泰</span><span class="qchg num bear">−0.40%</span></div>
     </div>
     <div class="qstats">
-      <div><span>收录</span><b class="num">17</b></div>
-      <div><span>高影响</span><b class="num">2</b></div>
-      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利好</span><b class="num bull">6</b></div>
-      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利空</span><b class="num bear">2</b></div>
+      <div><span>收录</span><b class="num">27</b></div>
+      <div><span>高影响</span><b class="num">4</b></div>
+      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利好</span><b class="num bull">5</b></div>
+      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利空</span><b class="num bear">4</b></div>
     </div>
     <div class="qfoot">涨跌幅为当日收盘口径；板块均值为组内 ETF 的简单平均。点击板块名可只看该板块新闻。</div>
   </aside>
@@ -489,29 +489,44 @@
       <section id="news" class="feed">
     <div class="ph"><h2>要闻</h2><span class="note">事件优先，跨板块选摘</span></div>
     <article class="lead">
-    <h2><i class="flag">重点</i>美国食品药品监督管理局（FDA）消息：贝朗医疗（B. Braun Medical）在FDA发布早期警报后召回低容量血液管路。</h2>
-    <div class="meta">创新药 · <span class="bear">利空</span> · 新浪财经 04:49</div>
-    <p>美国食品药品监督管理局（FDA）消息：贝朗医疗（B. Braun Medical）在FDA发布早期警报后召回低容量血液管路。</p>
+    <h2><i class="flag">重点</i>特朗普：我们不生产芯片，芯片是中国制造的，确切来说是中国台湾</h2>
+    <div class="meta">半导体 · <span class="neutral">分化</span> · 新浪财经 11:08</div>
+    <p>当地时间12月18日，美国总统特朗普在被问及美国先进半导体出口管制问题时，多次强调芯片是在“中国制造”。特朗普表示：“我们不生产芯片，芯片是中国产的，确切来说，是在台湾地区制造的，是在中国台湾制造的。”（中新社）</p>
   </article>
     <article class="top-item">
-      <h3>市场消息：英伟达正要求AI云服务商加强下游客户审查，持续核查租用算力的企业，并向英伟达报告已知或疑似违反出口管制规定的行为。新增合规程序可能导致部分英伟达芯片交付延迟。</h3>
-      <div class="meta">半导体 · <span class="bear">利空</span> · 新浪财经 03:08</div>
+      <h3>美国食品药品监督管理局（FDA）消息：贝朗医疗（B. Braun Medical）在FDA发布早期警报后召回低容量血液管路。</h3>
+      <div class="meta">创新药 · <span class="bear">利空</span> · 新浪财经 04:49</div>
     </article><article class="top-item">
-      <h3>全球最大的黄金ETF SPDR Gold Trust持仓量为1039.205吨，较前一个交易日增加14.245吨。</h3>
-      <div class="meta">黄金 · <span class="bull">利好</span> · 金十数据 07:45</div>
+      <h3>国际金价周五跌约1%，本周累跌约2%</h3>
+      <div class="meta">黄金 · <span class="bear">利空</span> · 新浪财经 06:01</div>
     </article><article class="top-item">
       <h3>参议院高票通过五年农业法案 暂缓粮食救助计划新规两年</h3>
       <div class="meta">光模块 · <span class="neutral">中性</span> · 新浪财经 03:41</div>
     </article><article class="top-item">
-      <h3>据DIGITIMES报道，三星电机与LG Innotek在不到三个月内公布了合计约9.78万亿韩元（约73亿美元）的</h3>
-      <div class="meta">半导体 · <span class="bull">利好</span> · 金十数据 08:53</div>
+      <h3>斯泰兰蒂斯Stellantis NV打算1月份对美国汽车涨价至少2%</h3>
+      <div class="meta">半导体 · <span class="bull">利好</span> · 财联社 06:00</div>
     </article>
   </section>
       <section id="global" class="global">
     <div class="ph"><h2>全球市场</h2><span class="note">外部参照 · 不参与大盘判定</span></div>
-    <p class="gl-brief">隔夜美股 全线上涨，<b class="bull">纳指 +1.92%</b> 领涨。</p>
+    <p class="gl-brief">隔夜美股 全线上涨，<b class="bull">纳指 +1.92%</b> 领涨；亚太1 涨 2 跌，<b class="bear">日经225 −0.90%</b> 领跌。</p>
     <div class="gl-cols">
-      
+      <div class="gl-col">
+      <div class="gl-h"><span>亚太</span><span class="gl-t">截至 12-18 14:32</span></div>
+      <div class="gl-row" title="日经225 44,946.64">
+      <span class="gl-name">日经225</span>
+      <span class="gl-bar"><i class="n" style="width:23.44%"></i></span>
+      <span class="gl-chg num bear">−0.90%</span>
+    </div><div class="gl-row" title="韩国综合 5,150.48 · 截至 2026-12-18 14:32">
+      <span class="gl-name">韩国综合</span>
+      <span class="gl-bar"><i class="n" style="width:1.56%"></i></span>
+      <span class="gl-chg num bear">−0.06%</span>
+    </div><div class="gl-row" title="韩国创业板 746.92 · 截至 2026-12-18 14:32">
+      <span class="gl-name">韩国创业板</span>
+      <span class="gl-bar"><i class="p" style="width:12.24%"></i></span>
+      <span class="gl-chg num bull">+0.47%</span>
+    </div>
+    </div>
       <div class="gl-col">
       <div class="gl-h"><span>美股</span><span class="gl-t">12-19 06:30 收盘</span></div>
       <div class="gl-row" title="道琼斯 49,574.63 · 截至 2026-12-19 05:41">
@@ -538,21 +553,21 @@
     </div>
     <aside class="rail">
     <div class="ph"><h2>今日要点</h2><span class="more">AI 研判</span></div>
-    <ul class="points"><li>【半导体】三星电机与LG Innotek投资9.78万亿韩元</li><li>【半导体】Counterpoint报告手机芯片价格走高</li><li>【半导体】英伟达要求AI云服务商加强客户审查可能导致交付延迟</li><li>【光模块】ETF平均跌1.8%</li><li>【创新药】贝朗医疗FDA召回低容量血液管路</li><li>【黄金】COMEX黄金期货跌1.59%，报3675.1美元/盎司</li></ul>
-    <div class="ph rail-dist"><h2>当日分布</h2><span class="more">17 条</span></div>
+    <ul class="points"><li>今日共抓取 27 条新闻，聚焦半导体、光模块、创新药、黄金四大赛道。</li><li>极高影响事件 0 条，高影响 4 条，利好方向 5 条。</li><li>板块概况：半导体(利好, 强冲击, 20条)、黄金(利空, 中冲击, 5条)、创新药(利空, 中冲击, 1条)、光模块(中性, 弱冲击, 1条)。</li><li>重点关注：【特朗普：我们不生产芯片，芯片是中国制造的，确切来说是中国台湾】当地时间12月18日，美国总统特朗普在被问及美国先进半导体出口管制问题时，多次强调芯片是在“中国制造”。特朗普表示：“我们不生产芯片，芯片是中国产的，确切来说，是在台湾地区制造的，是在中国台湾制造的。”（中新社）；【特朗普：芯片产自中国 确切说是中国台湾】；下周就是圣诞窗口，英伟达却已腰斩，科技股的寒风还没停，今年圣诞行情还能如期反弹吗？假期前看不懂这场拉。</li></ul>
+    <div class="ph rail-dist"><h2>当日分布</h2><span class="more">27 条</span></div>
     <div class="mini">
       <h3>情绪<span class="sub">利好 / 利空 / 中性 / 分化</span></h3>
-      <div class="stack"><i class="f-red" style="width:35.29%"></i><i class="f-green" style="width:11.76%"></i><i class="f-g1" style="width:52.94%"></i><i class="f-g2" style="width:0.00%"></i></div>
-    <div class="lgd"><span><i class="f-red"></i>利好<b class="num">6</b></span><span><i class="f-green"></i>利空<b class="num">2</b></span><span><i class="f-g1"></i>中性<b class="num">9</b></span><span><i class="f-g2"></i>分化<b class="num">0</b></span></div>
+      <div class="stack"><i class="f-red" style="width:18.52%"></i><i class="f-green" style="width:14.81%"></i><i class="f-g1" style="width:51.85%"></i><i class="f-g2" style="width:14.81%"></i></div>
+    <div class="lgd"><span><i class="f-red"></i>利好<b class="num">5</b></span><span><i class="f-green"></i>利空<b class="num">4</b></span><span><i class="f-g1"></i>中性<b class="num">14</b></span><span><i class="f-g2"></i>分化<b class="num">4</b></span></div>
     </div>
     <div class="mini">
       <h3>方向<span class="sub">按板块</span></h3>
-      <div class="drow"><span class="dn">半导体</span><span class="db"><i class="f-red" style="width:45.45%"></i><i class="f-green" style="width:9.09%"></i><i class="f-g1" style="width:45.45%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">11</span></div><div class="drow"><span class="dn">光模块</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:100.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">创新药</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:100.00%"></i><i class="f-g1" style="width:0.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">黄金</span><span class="db"><i class="f-red" style="width:25.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:75.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">4</span></div>
+      <div class="drow"><span class="dn">半导体</span><span class="db"><i class="f-red" style="width:20.00%"></i><i class="f-green" style="width:5.00%"></i><i class="f-g1" style="width:55.00%"></i><i class="f-g2" style="width:20.00%"></i></span><span class="dt num">20</span></div><div class="drow"><span class="dn">光模块</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:100.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">创新药</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:100.00%"></i><i class="f-g1" style="width:0.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">黄金</span><span class="db"><i class="f-red" style="width:20.00%"></i><i class="f-green" style="width:40.00%"></i><i class="f-g1" style="width:40.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">5</span></div>
     </div>
     <div class="mini">
       <h3>时间窗口<span class="sub">短期 / 中期</span></h3>
-      <div class="stack"><i class="f-g2" style="width:88.24%"></i><i class="f-g1" style="width:11.76%"></i></div>
-    <div class="lgd"><span><i class="f-g2"></i>短期<b class="num">15</b></span><span><i class="f-g1"></i>中期<b class="num">2</b></span></div>
+      <div class="stack"><i class="f-g2" style="width:25.93%"></i><i class="f-g1" style="width:74.07%"></i></div>
+    <div class="lgd"><span><i class="f-g2"></i>短期<b class="num">7</b></span><span><i class="f-g1"></i>中期<b class="num">20</b></span></div>
     </div>
   </aside>
   </div>
@@ -561,24 +576,114 @@
     <div class="stream-bar">
       <div class="stream-head">
         <h2>新闻流</h2>
-        <span class="count" id="streamCount">共 <span class="num">17</span> 条 · 按发布时间倒序</span>
+        <span class="count" id="streamCount">共 <span class="num">27</span> 条 · 按发布时间倒序</span>
       </div>
-      <div class="tabs" id="streamFilter" role="group" aria-label="按板块筛选新闻"><button type="button" class="tab on" data-f="all" aria-pressed="true">全部<b>17</b></button><button type="button" class="tab" data-f="半导体" data-cat="semi" aria-pressed="false">半导体<b>11</b></button><button type="button" class="tab" data-f="光模块" data-cat="optics" aria-pressed="false">光模块<b>1</b></button><button type="button" class="tab" data-f="创新药" data-cat="pharma" aria-pressed="false">创新药<b>1</b></button><button type="button" class="tab" data-f="黄金" data-cat="gold" aria-pressed="false">黄金<b>4</b></button><button type="button" class="tab" data-f="key" aria-pressed="false">高影响<b>2</b></button></div>
+      <div class="tabs" id="streamFilter" role="group" aria-label="按板块筛选新闻"><button type="button" class="tab on" data-f="all" aria-pressed="true">全部<b>27</b></button><button type="button" class="tab" data-f="半导体" data-cat="semi" aria-pressed="false">半导体<b>20</b></button><button type="button" class="tab" data-f="光模块" data-cat="optics" aria-pressed="false">光模块<b>1</b></button><button type="button" class="tab" data-f="创新药" data-cat="pharma" aria-pressed="false">创新药<b>1</b></button><button type="button" class="tab" data-f="黄金" data-cat="gold" aria-pressed="false">黄金<b>5</b></button><button type="button" class="tab" data-f="key" aria-pressed="false">高影响<b>4</b></button></div>
     </div>
     <div class="timeline" id="timeline">
       <div class="grp" data-session="weekend">
-      <div class="grp-head"><span>周六</span><i>休市 · 全天快讯</i><b class="num" data-gcount>17</b></div>
-      <div class="grp-cols"><div class="scol"><details class="item normal" data-sector="半导体" data-tier="normal">
+      <div class="grp-head"><span>周六</span><i>休市 · 全天快讯</i><b class="num" data-gcount>27</b></div>
+      <div class="grp-cols"><div class="scol"><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">12:18</span>
+        <span class="c">
+          <span class="title">特朗普：芯片产自中国 确切说是中国台湾</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://m.weibo.cn/detail/5377812275398165" target="_blank" rel="noopener">原文 · 金十数据</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">12:05</span>
+        <span class="c">
+          <span class="title">下周就是圣诞窗口，英伟达却已腰斩，科技股的寒风还没停，今年圣诞行情还能如期反弹吗？</span>
+          
+          <span class="meta">半导体 · <span class="bull">利好</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><p>下周就是圣诞窗口，英伟达却已腰斩，科技股的寒风还没停，今年圣诞行情还能如期反弹吗？假期前看不懂这场拉扯，下周无论涨跌，都容易让你手足无措！点击查看精细解读&gt;&gt;</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利好(+23分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“反弹”</li></ul></div><p class="dim">行情·利好(23·板块行情上涨)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">12:01</span>
+        <span class="c">
+          <span class="title">华泰证券：AI注入新需求后，商业航天、量子、端侧等方向值得关注</span>
+          
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>据华泰证券，回顾2026年，通信板块随AI算力产业发展从大起到大落：上半年，Coding需求推动Token消耗陡增，海外CSP上修资本开支，AI算力链景气度高企，板块大幅上涨；下半年，伴随A&amp;O两家的ARR增速放缓以及新云融资利率快速上升，市场担忧AI商业化进程影响资本开支持续性，叠加贸易摩擦扰动，板块大幅回调。华泰认为，AI的发展不会一蹴而就，也不会一蹶不振，展望2027年：1）海外算力链核心矛盾在ARR，经历2H26市场下调27-28年业绩预期以及下杀估值后，ARR的增速或将决定27年市场修复的高度；2）国产算力链核心矛盾在于先进制程产能，Match法案、BIS管制的影响下，中国科技产业有望在外部压力下展现独特韧性；3）此外，AI注入新需求后，商业航天、量子、端侧等方向亦值得关注。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利空(-54分·板块行情走弱)</li><li>行情信号·利好(+23分·板块行情上涨)</li><li>传闻信号·中性(±15分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“回调”</li><li>“上涨”</li><li>“有望”</li></ul></div><p class="dim">行情·利空(54·板块行情走弱)+行情·利好(23·板块行情上涨)+传闻·中性(15)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerwcm0811716.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">11:37</span>
+        <span class="c">
+          <span class="title">美国商务部将三家日本企业，即Ubitus、Visual Technology以及NHP Solution列入美国政府黑名单，禁止它们采购英伟达的人工智能芯片。</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>美国商务部将三家日本企业，即Ubitus、Visual Technology以及NHP Solution列入美国政府黑名单，禁止它们采购英伟达的人工智能芯片。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerrvu0324877.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">11:27</span>
+        <span class="c">
+          <span class="title">美股强势反弹。日欧如期加息，特朗普公开称对沃什失望！英伟达加码AI算力控制权，OpenAI冲刺明春IPO？</span>
+          
+          <span class="meta">半导体 · <span class="bull">利好</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><p>美股强势反弹。日欧如期加息，特朗普公开称对沃什失望！英伟达加码AI算力控制权，OpenAI冲刺明春IPO？美印、美越敲定贸易安排...本周你错过哪些刺激行情？</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利好(+15分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“反弹”</li></ul></div><p class="dim">行情·利好(15·板块行情上涨)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p></div>
+    </details><details class="item high" data-sector="半导体" data-tier="high">
+      <summary>
+        <span class="t num">11:08</span>
+        <span class="c">
+          <span class="title">特朗普：我们不生产芯片，芯片是中国制造的，确切来说是中国台湾</span>
+          <span class="summary">当地时间12月18日，美国总统特朗普在被问及美国先进半导体出口管制问题时，多次强调芯片是在“中国制造”。特朗普表示：“我们不生产芯片，芯片是中国产的，确切来说，是在台湾地区制造的，是在中国台湾制造的。”（中新社）</span>
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>当地时间12月18日，美国总统特朗普在被问及美国先进半导体出口管制问题时，多次强调芯片是在“中国制造”。特朗普表示：“我们不生产芯片，芯片是中国产的，确切来说，是在台湾地区制造的，是在中国台湾制造的。”（中新社）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>政策信号·分化(±50分·制裁对国产替代链利好、对依赖海外设备/客户的公司利空,标为分化)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“出口管制”</li></ul></div><p class="dim">政策·分化(50·制裁对国产替代链利好、对依赖海外设备/客户的公司利空,标为分化)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerrvp0905271.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">10:36</span>
+        <span class="c">
+          <span class="title">韩国将把AI补贴与用户数量挂钩 三家企业角逐市场份额</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>由韩国政府与SK电讯（017670）、KT和Kakao（035720）牵头的三大财团共同打造的公共人工智能服务“AI for All”，在上线三天内录得累计应用下载量120万次，平均日活跃用户203万。政府计划根据各服务的使用数据和表现，对明年用于“AI for All”图形处理器（GPU）租赁成本的1700亿韩元预算在企业间进行差异化分配。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerrvp0883433.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">10:27</span>
+        <span class="c">
+          <span class="title">北京人形正式推出“共生计划”，未来五年将投入30亿生态资源</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>今日，“万物・生” 2026北京人形全球生态伙伴暨品牌焕新发布，北京人形正式推出“共生计划”，未来五年将投入30亿生态资源，赋能全行业发展。该计划覆盖产业、学术、开发者、标准四大圈层，包含千台本体学术共创、十万GPU小时算力扶持、千万元级场景悬赏与课题奖励、亿元标杆项目扶持、系统化开发者课程等多层级举措，实现全链路资源托举。该计划将有效降低行业创新门槛，构建产学研用协同的正向循环，加速具身智能产业规模化落地进程。（新浪科技）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerrvu0279523.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <summary>
+        <span class="t num">10:13</span>
+        <span class="c">
+          <span class="title">中信证券：预计后续金价或于震荡中上行，利好行业需求修复</span>
+          
+          <span class="meta">黄金 · <span class="bull">利好</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>据中信证券，当前金价进入友好区间，克重类、金币/金条类产品销售处反弹通道，预计后续金价或于震荡中上行，利好行业需求修复。财政部等三部门发文调整部分消费税征收环节、税目及税率，中信证券综合判断对黄金珠宝品类影响有限。当前黄金珠宝/商业零售头部公司现金流充沛、行业估值处低位，股息率视角下具备较高吸引力。看好具备优质基本面、较高股东回报的标的。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利好(+15分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“上行”</li></ul></div><p class="dim">行情·利好(15·板块行情上涨)；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerrww2145938.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">08:53</span>
         <span class="c">
           <span class="title">据DIGITIMES报道，三星电机与LG Innotek在不到三个月内公布了合计约9.78万亿韩元（约73亿美元）的</span>
-          <span class="summary">半导体基板投资计划，押注AI数据中心带来的持</span>
-          <span class="meta">半导体 · <span class="bull">利好</span> · 金十数据</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 金十数据</span>
         </span>
       </summary>
-      <div class="detail"><p>据DIGITIMES报道，三星电机与LG Innotek在不到三个月内公布了合计约9.78万亿韩元（约73亿美元）的半导体基板投资计划，押注AI数据中心带来的持</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li><li>投资利好需求</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“押注AI数据中心带来的持续需求”</li></ul></div><p class="dim">同意关键词预判；投资利好需求</p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>据DIGITIMES报道，三星电机与LG Innotek在不到三个月内公布了合计约9.78万亿韩元（约73亿美元）的半导体基板投资计划，押注AI数据中心带来的持</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±5分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(5)</p></div>
+    </details></div><div class="scol"><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">08:00</span>
         <span class="c">
@@ -587,27 +692,27 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>英伟达创始人黄仁勋之女黄敏珊（Madison Huang）已成为公司内部的关键权力人物，其在活动策划和市场营销方面的影响力远超其官方职位。据知情人士透露，黄敏珊以紧紧把控公司的对外宣传而闻名——例如，她经常亲自审批用于营销材料中的其父亲的照片。或许最重要的是，在其父亲频繁的公开露面中，她通常陪伴在侧，并且是英伟达内部获取其父亲接见这一至关重要资源的核心枢纽。许多人将她形容为其父亲的“幕僚长”（chief of staff）。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>50%（内部人事变动无产业实质影响）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkermpw0284650.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>英伟达创始人黄仁勋之女黄敏珊（Madison Huang）已成为公司内部的关键权力人物，其在活动策划和市场营销方面的影响力远超其官方职位。据知情人士透露，黄敏珊以紧紧把控公司的对外宣传而闻名——例如，她经常亲自审批用于营销材料中的其父亲的照片。或许最重要的是，在其父亲频繁的公开露面中，她通常陪伴在侧，并且是英伟达内部获取其父亲接见这一至关重要资源的核心枢纽。许多人将她形容为其父亲的“幕僚长”（chief of staff）。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkermpw0284650.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item normal" data-sector="半导体" data-tier="normal">
       <summary>
         <span class="t num">07:46</span>
         <span class="c">
           <span class="title">Stellantis计划明年1月起上调美国市场全系车型价格 涨幅至少2%</span>
           <span class="summary">【Stellantis计划明年1月起上调美国市场全系车型价格 涨幅至少2%】财联社12月19日电，据报道，Stellantis计划自2027年1月起上调美国市场</span>
-          <span class="meta">半导体 · <span class="neutral">中性</span> · 财联社 · 2 家报道</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 财联社 · 2 家报道</span>
         </span>
       </summary>
-      <div class="detail"><p>Stellantis计划明年1月起上调美国市场全系车型价格 涨幅至少2%</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%（调价方式未定）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li><li>成本上升需求增</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“人工智能数据中心和汽车行业对存储芯片的需求增加，推高了芯片成本”</li></ul></div><p class="dim">同意关键词预判；成本上升需求增</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">财联社</span><span class="ev-src-badge">新浪财经</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0945440.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-19/detail-inkerfft094</a></li></ul></div><p><a class="src" href="https://www.cls.cn/detail/2566704" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
-    </details><details class="item normal" data-sector="黄金" data-tier="normal">
+      <div class="detail"><p>Stellantis计划明年1月起上调美国市场全系车型价格 涨幅至少2%</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>降价信号·利空(-25分·去库存/价格战,盈利承压)</li><li>传闻信号·中性(±10分)</li><li>行情信号·利好(+8分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“库存高企”</li><li>“计划”</li><li>“上涨”</li></ul></div><p class="dim">降价·利空(25·去库存/价格战,盈利承压)+传闻·中性(10)+行情·利好(8·板块行情上涨)</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">财联社</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0945440.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-19/detail-inkerfft094</a></li></ul></div><p><a class="src" href="https://www.cls.cn/detail/2566704" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
       <summary>
         <span class="t num">07:45</span>
         <span class="c">
           <span class="title">全球最大的黄金ETF SPDR Gold Trust持仓量为1039.205吨，较前一个交易日增加14.245吨。</span>
           
-          <span class="meta">黄金 · <span class="bull">利好</span> · 金十数据</span>
+          <span class="meta">黄金 · <span class="neutral">中性</span> · 金十数据</span>
         </span>
       </summary>
-      <div class="detail"><p>全球最大的黄金ETF SPDR Gold Trust持仓量为1039.205吨，较前一个交易日增加14.245吨。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>持仓增加</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“较前一个交易日增加14.245吨”</li></ul></div><p class="dim">持仓增加</p></div>
+      <div class="detail"><p>全球最大的黄金ETF SPDR Gold Trust持仓量为1039.205吨，较前一个交易日增加14.245吨。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">07:34</span>
@@ -617,38 +722,48 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>Stellantis计划在明年上调美国全部车型售价，人工智能与汽车领域对存储芯片的需求抬升了这家吉普品牌车企的成本。 知情人士透露，调价将于1月启动，涨幅至少2%，相关谈话属私下内容，因此要求匿名。其中一名知情人士称，调价形式尚不明确。车企除调整车辆标价外，还有多种方式，例如上调运费、调整选装套餐。 Stellantis发言人暂未置评。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“调价将于1月启动，涨幅至少2%”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkermpw0270587.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <div class="detail"><p>Stellantis计划在明年上调美国全部车型售价，人工智能与汽车领域对存储芯片的需求抬升了这家吉普品牌车企的成本。 知情人士透露，调价将于1月启动，涨幅至少2%，相关谈话属私下内容，因此要求匿名。其中一名知情人士称，调价形式尚不明确。车企除调整车辆标价外，还有多种方式，例如上调运费、调整选装套餐。 Stellantis发言人暂未置评。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkermpw0270587.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">07:32</span>
         <span class="c">
           <span class="title">半导体领域并购意在强链补链</span>
-          <span class="summary">【半导体领域并购意在强链补链】今年以来，半导体领域并购活跃，并购目的主要集中于强链补链，推动国内半导体产业生态进一步成熟。专家表示，半导体企业并购逻辑从“铺产能</span>
-          <span class="meta">半导体 · <span class="bull">利好</span> · 东方财富</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 东方财富</span>
         </span>
       </summary>
-      <div class="detail"><p>半导体领域并购意在强链补链</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li><li>并购利好产业</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“并购目的主要集中于强链补链”</li></ul></div><p class="dim">同意关键词预判；并购利好产业</p><p><a class="src" href="https://stock.eastmoney.com/news/11134,202612193959466678.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
-    </details></div><div class="scol"><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <div class="detail"><p>半导体领域并购意在强链补链</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://stock.eastmoney.com/news/11134,202612193959466678.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">06:37</span>
+        <span class="c">
+          <span class="title">周五（12月18日），美股存储芯片与硬件供应链指数跌3.33%，报141.06点，本周累计上涨9.95%，12月14-15日持续下挫、16-17日持续上涨。</span>
+          
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>周五（12月18日），美股存储芯片与硬件供应链指数跌3.33%，报141.06点，本周累计上涨9.95%，12月14-15日持续下挫、16-17日持续上涨。周五当天，成分股美光科技收跌6.22%表现最差，闪迪跌4.38%、西部数据跌3.93%、泰瑞达跌3.81%、SK海力士ADR跌3.33%紧随其后，Rambus涨2.01%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利空(-36分·板块行情走弱)</li><li>行情信号·利好(+15分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“下挫”</li><li>“上涨”</li></ul></div><p class="dim">行情·利空(36·板块行情走弱)+行情·利好(15·板块行情上涨)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p><div class="dsec"><span class="dl">相关报道（3 篇）</span><ul class="dlist related"><li><a href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0969450.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-19/detail-inkerfft096</a></li><li><a href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerffu5595190.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-19/detail-inkerffu559</a></li><li><a href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0916753.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-19/detail-inkerfft091</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0964732.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
       <summary>
         <span class="t num">06:03</span>
         <span class="c">
           <span class="title">国际贵金属期货普遍收跌</span>
           
-          <span class="meta">黄金 · <span class="neutral">中性</span> · 财联社</span>
+          <span class="meta">黄金 · <span class="bear">利空</span> · 财联社</span>
         </span>
       </summary>
-      <div class="detail"><p>国际贵金属期货普遍收跌</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情未超3%</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“COMEX黄金期货跌1.59%”</li></ul></div><p class="dim">行情未超3%</p><p><a class="src" href="https://www.cls.cn/detail/2566691" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
-    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <div class="detail"><p>国际贵金属期货普遍收跌</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利空(-36分·板块行情走弱)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“收跌”</li></ul></div><p class="dim">行情·利空(36·板块行情走弱)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p><p><a class="src" href="https://www.cls.cn/detail/2566691" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
+    </details><details class="item normal" data-sector="黄金" data-tier="normal">
       <summary>
         <span class="t num">06:01</span>
         <span class="c">
           <span class="title">国际金价周五跌约1%，本周累跌约2%</span>
-          
-          <span class="meta">黄金 · <span class="neutral">中性</span> · 新浪财经</span>
+          <span class="summary">周五（12月18日）纽约尾盘，现货黄金跌0.97%，报3657.35美元/盎司，本周累计下跌1.99%，12月14日亚太盘初转跌，之后维持下跌状态，12月17日北京时间00:30曾跌至3613.67美元。COMEX黄金期货累跌1.89%，报3673.10美元/盎司，12月14-17日呈现出W形走势，18日回撤。现货白银跌1.23%，报42.8820美元/盎司，本周累跌2.14%。COMEX白银期货累跌1.37%，报43.085美元/盎司。本周，COMEX铜期货大致持平，报5.4640美元/磅，12月14日显著下跌、15日22:00曾跌至5.2455美元。现货铂金累涨1.33%，报1327.23美元/盎司；现货钯金累涨0.98%，报925.25美元/盎司。在美股时段交易的费城金银指数累跌2.21%，原材料指数累跌1.32%，金属与矿业指数累涨1.73%。在全球市场全天交易的纽约证交所ARCA金矿开采商指数累跌2.33%，报2210.83点，12月14日美股开盘前15分钟显著跳水、12月16日和18日的同一时刻又显著下跌。</span>
+          <span class="meta">黄金 · <span class="bear">利空</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>周五（12月18日）纽约尾盘，现货黄金跌0.97%，报3657.35美元/盎司，本周累计下跌1.99%，12月14日亚太盘初转跌，之后维持下跌状态，12月17日北京时间00:30曾跌至3613.67美元。COMEX黄金期货累跌1.89%，报3673.10美元/盎司，12月14-17日呈现出W形走势，18日回撤。现货白银跌1.23%，报42.8820美元/盎司，本周累跌2.14%。COMEX白银期货累跌1.37%，报43.085美元/盎司。本周，COMEX铜期货大致持平，报5.4640美元/磅，12月14日显著下跌、15日22:00曾跌至5.2455美元。现货铂金累涨1.33%，报1327.23美元/盎司；现货钯金累涨0.98%，报925.25美元/盎司。在美股时段交易的费城金银指数累跌2.21%，原材料指数累跌1.32%，金属与矿业指数累涨1.73%。在全球市场全天交易的纽约证交所ARCA金矿开采商指数累跌2.33%，报2210.83点，12月14日美股开盘前15分钟显著跳水、12月16日和18日的同一时刻又显著下跌。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情未超3%</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“现货黄金跌0.97%”</li></ul></div><p class="dim">行情未超3%</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0946612.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <div class="detail"><p>周五（12月18日）纽约尾盘，现货黄金跌0.97%，报3657.35美元/盎司，本周累计下跌1.99%，12月14日亚太盘初转跌，之后维持下跌状态，12月17日北京时间00:30曾跌至3613.67美元。COMEX黄金期货累跌1.89%，报3673.10美元/盎司，12月14-17日呈现出W形走势，18日回撤。现货白银跌1.23%，报42.8820美元/盎司，本周累跌2.14%。COMEX白银期货累跌1.37%，报43.085美元/盎司。本周，COMEX铜期货大致持平，报5.4640美元/磅，12月14日显著下跌、15日22:00曾跌至5.2455美元。现货铂金累涨1.33%，报1327.23美元/盎司；现货钯金累涨0.98%，报925.25美元/盎司。在美股时段交易的费城金银指数累跌2.21%，原材料指数累跌1.32%，金属与矿业指数累涨1.73%。在全球市场全天交易的纽约证交所ARCA金矿开采商指数累跌2.33%，报2210.83点，12月14日美股开盘前15分钟显著跳水、12月16日和18日的同一时刻又显著下跌。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>价格信号·利好(+90分)</li><li>价格信号·利空(-90分)</li><li>行情信号·利空(-54分·板块行情走弱)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“现货白银”</li><li>“跳水”</li><li>“跳水”</li></ul></div><p class="dim">价格·利好(90)+价格·利空(90)+行情·利空(54·板块行情走弱)；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfft0946612.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item high" data-sector="半导体" data-tier="high">
       <summary>
         <span class="t num">06:00</span>
         <span class="c">
@@ -657,8 +772,8 @@
           <span class="meta">半导体 · <span class="bull">利好</span> · 财联社</span>
         </span>
       </summary>
-      <div class="detail"><p>斯泰兰蒂斯Stellantis NV打算1月份对美国汽车涨价至少2%</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li><li>AI需求利好</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“与AI驱动的芯片成本上涨有关”</li></ul></div><p class="dim">同意关键词预判；AI需求利好</p><p><a class="src" href="https://www.cls.cn/detail/2566690" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
-    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <div class="detail"><p>斯泰兰蒂斯Stellantis NV打算1月份对美国汽车涨价至少2%</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>涨价信号·利好(+50分·供不应求/涨价,量价齐升利好)</li><li>行情信号·利好(+8分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“涨价”</li><li>“上涨”</li></ul></div><p class="dim">涨价·利好(50·供不应求/涨价,量价齐升利好)+行情·利好(8·板块行情上涨)</p><p><a class="src" href="https://www.cls.cn/detail/2566690" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
+    </details></div><div class="scol"><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">05:12</span>
         <span class="c">
@@ -667,7 +782,7 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>斯科特参议员要求各机构保存英伟达的记录。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>50%（调查结果未知）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfhw8908938.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>斯科特参议员要求各机构保存英伟达的记录。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkerfhw8908938.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item high" data-sector="创新药" data-tier="high">
       <summary>
         <span class="t num">04:49</span>
@@ -677,7 +792,7 @@
           <span class="meta">创新药 · <span class="bear">利空</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国食品药品监督管理局（FDA）消息：贝朗医疗（B. Braun Medical）在FDA发布早期警报后召回低容量血液管路。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>FDA召回产品</li><li>安全风险</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“贝朗医疗在FDA发布早期警报后召回低容量血液管路。”</li></ul></div><p class="dim">FDA召回产品；安全风险</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1039138.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国食品药品监督管理局（FDA）消息：贝朗医疗（B. Braun Medical）在FDA发布早期警报后召回低容量血液管路。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>事故信号·利空(-50分·生产/安全事件)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“召回”</li></ul></div><p class="dim">事故·利空(50·生产/安全事件)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1039138.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">04:39</span>
@@ -687,8 +802,8 @@
           <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>微软：Muse Wonder、Muse Spark 1.3和Muse Ember 1.1三款模型现已通过Microsoft Foundry提供公开预览。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyya0436494.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details></div><div class="scol"><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <div class="detail"><p>微软：Muse Wonder、Muse Spark 1.3和Muse Ember 1.1三款模型现已通过Microsoft Foundry提供公开预览。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyya0436494.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
       <summary>
         <span class="t num">04:30</span>
         <span class="c">
@@ -697,17 +812,17 @@
           <span class="meta">黄金 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>CFTC：COMEX铜投机者在截至12月16日的一周内将净多头头寸削减1,241手至22,703手。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（与黄金间接相关）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>铜头寸削减</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“将净多头头寸削减1,241手”</li></ul></div><p class="dim">铜头寸削减</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1031460.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
-    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <div class="detail"><p>CFTC：COMEX铜投机者在截至12月16日的一周内将净多头头寸削减1,241手至22,703手。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1031460.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
       <summary>
         <span class="t num">04:21</span>
         <span class="c">
           <span class="title">得克萨斯州向特斯拉提供4000万美元半导体创新基金拨款。</span>
           
-          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>得克萨斯州向特斯拉提供4000万美元半导体创新基金拨款。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li><li>基金利好创新</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“得克萨斯州向特斯拉提供4000万美元半导体创新基金拨款”</li></ul></div><p class="dim">同意关键词预判；基金利好创新</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyya0430425.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>得克萨斯州向特斯拉提供4000万美元半导体创新基金拨款。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyya0430425.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item normal" data-sector="半导体" data-tier="normal">
       <summary>
         <span class="t num">03:52</span>
@@ -717,7 +832,7 @@
           <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>Counterpoint Research表示，2026 年智能手机系统芯片价格走高，旗舰机型更高售价或成常态。全球智能手机系统芯片出货量预计 2026 年同比下滑 20%，但芯片价格持续上涨，厂商策略由追求规模转向优先保障盈利。入门级、中端系统芯片出货量预计今年各同比下滑约 30%；旗舰芯片出货量仅下降 3%，出货占比升至 39%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li><li>芯片价上涨</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“智能手机系统芯片价格走高”</li></ul></div><p class="dim">同意关键词预判；芯片价上涨</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1019380.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>Counterpoint Research表示，2026 年智能手机系统芯片价格走高，旗舰机型更高售价或成常态。全球智能手机系统芯片出货量预计 2026 年同比下滑 20%，但芯片价格持续上涨，厂商策略由追求规模转向优先保障盈利。入门级、中端系统芯片出货量预计今年各同比下滑约 30%；旗舰芯片出货量仅下降 3%，出货占比升至 39%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>涨价信号·利好(+50分·供不应求/涨价,量价齐升利好)</li><li>行情信号·利空(-36分·板块行情走弱)</li><li>行情信号·利好(+15分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“涨价”</li><li>“下滑”</li><li>“上涨”</li></ul></div><p class="dim">涨价·利好(50·供不应求/涨价,量价齐升利好)+行情·利空(36·板块行情走弱)+行情·利好(15·板块行情上涨)；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1019380.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item quiet" data-sector="光模块" data-tier="quiet">
       <summary>
         <span class="t num">03:41</span>
@@ -727,21 +842,21 @@
           <span class="meta">光模块 · <span class="neutral">中性</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>美国参议院周五以压倒性票数通过一项为期五年的农业法案。法案旨在巩固面向农户的联邦保障体系，同时将去年共和党重大税改法案中涉及全国营养救助项目、即将落地的调整延后两年实施。这份农业法案在参众两院均获得跨党派广泛支持。不过部分共和党人反对推迟各州分担补充营养援助计划福利成本的要求——该附加条件是，各州必须把出错率控制在标准以内。但延期安排是争取民主党支持、拿到至少60名参议员票数推进法案的关键。法案最终以88票赞成、9票反对获得通过，现已送交特朗普总统签署生效。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意关键词预判</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“参议院高票通过五年农业法案 暂缓粮食救助计划新规两年”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxw5696152.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>美国参议院周五以压倒性票数通过一项为期五年的农业法案。法案旨在巩固面向农户的联邦保障体系，同时将去年共和党重大税改法案中涉及全国营养救助项目、即将落地的调整延后两年实施。这份农业法案在参众两院均获得跨党派广泛支持。不过部分共和党人反对推迟各州分担补充营养援助计划福利成本的要求——该附加条件是，各州必须把出错率控制在标准以内。但延期安排是争取民主党支持、拿到至少60名参议员票数推进法案的关键。法案最终以88票赞成、9票反对获得通过，现已送交特朗普总统签署生效。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>传闻信号·中性(±10分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“计划”</li></ul></div><p class="dim">传闻·中性(10)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxw5696152.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details><details class="item high" data-sector="半导体" data-tier="high">
       <summary>
         <span class="t num">03:08</span>
         <span class="c">
           <span class="title">市场消息：英伟达正要求AI云服务商加强下游客户审查，持续核查租用算力的企业，并向英伟达报告已知或疑似违反出口管制规定的行为。新增合规程序可能导致部分英伟达芯片交付延迟。</span>
           
-          <span class="meta">半导体 · <span class="bear">利空</span> · 新浪财经</span>
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 新浪财经</span>
         </span>
       </summary>
-      <div class="detail"><p>市场消息：英伟达正要求AI云服务商加强下游客户审查，持续核查租用算力的企业，并向英伟达报告已知或疑似违反出口管制规定的行为。新增合规程序可能导致部分英伟达芯片交付延迟。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>同意高影响</li><li>事件利空</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“新增合规程序可能导致部分英伟达芯片交付延迟.”</li></ul></div><p class="dim">同意高影响；事件利空</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1003889.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+      <div class="detail"><p>市场消息：英伟达正要求AI云服务商加强下游客户审查，持续核查租用算力的企业，并向英伟达报告已知或疑似违反出口管制规定的行为。新增合规程序可能导致部分英伟达芯片交付延迟。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>政策信号·分化(±50分·制裁对国产替代链利好、对依赖海外设备/客户的公司利空,标为分化)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“出口管制”</li></ul></div><p class="dim">政策·分化(50·制裁对国产替代链利好、对依赖海外设备/客户的公司利空,标为分化)</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-19/detail-inkeqyxv1003889.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
     </details></div></div>
     </div>
       <div class="stream-empty" id="streamEmpty" hidden>今日暂无入选新闻</div>
-      <div class="stream-end">共 <b class="num">17</b> 条 · 点击标题展开全文、研判依据与相关报道。</div>
+      <div class="stream-end">共 <b class="num">27</b> 条 · 点击标题展开全文、研判依据与相关报道。</div>
     </div>
   </section>
   <section id="data" class="viz">
@@ -786,7 +901,7 @@
       <div class="vtitle">冲击热力图 <span>板块 × 影响等级</span></div>
       <table class="heat">
     <thead><tr><th></th><th>低</th><th>中</th><th>高</th><th>极高</th></tr></thead>
-    <tbody><tr><th>半导体</th><td style="background:rgba(222,4,34,0.44);color:#fff">4</td><td style="background:rgba(222,4,34,0.65);color:#fff">6</td><td style="background:rgba(222,4,34,0.13);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>光模块</th><td style="background:rgba(222,4,34,0.13);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>创新药</th><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.13);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>黄金</th><td style="background:rgba(222,4,34,0.34);color:var(--ink)">3</td><td style="background:rgba(222,4,34,0.13);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr></tbody>
+    <tbody><tr><th>半导体</th><td style="background:rgba(222,4,34,0.65);color:#fff">15</td><td style="background:rgba(222,4,34,0.11);color:var(--ink)">2</td><td style="background:rgba(222,4,34,0.15);color:var(--ink)">3</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>光模块</th><td style="background:rgba(222,4,34,0.07);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>创新药</th><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.07);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>黄金</th><td style="background:rgba(222,4,34,0.20);color:var(--ink)">4</td><td style="background:rgba(222,4,34,0.07);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr></tbody>
   </table>
     </div>
   </section>
@@ -796,16 +911,16 @@
     <div class="matrix-scroll">
       <table>
         <thead><tr><th>板块</th><th>冲击</th><th>今日复盘</th><th>次日倾向</th><th>新闻</th><th>传导逻辑</th><th>关联标的</th></tr></thead>
-        <tbody><tr><td class="mx-name">半导体</td><td class="shock-strong">强</td><td class="dir-bull">利好</td><td class="dir-flat">中性</td><td class="num">11</td><td class="logic">半导体板块11条新闻，方向以利好为主</td><td class="num tickers">中芯国际、北方华创、中微公司</td></tr>
+        <tbody><tr><td class="mx-name">半导体</td><td class="shock-strong">强</td><td class="dir-bull">利好</td><td class="dir-bull">利好</td><td class="num">20</td><td class="logic">半导体板块20条新闻，方向以利好为主。关注：【特朗普：我们不生产芯片，芯片是中国制造的，确切来说是中国台湾】当地时间12</td><td class="num tickers">中芯国际、北方华创、中微公司</td></tr>
+<tr><td class="mx-name">黄金</td><td class="shock-mid">中</td><td class="dir-bear">利空</td><td class="dir-flat">中性</td><td class="num">5</td><td class="logic">黄金板块5条新闻，方向以利空为主</td><td class="num tickers">紫金矿业、山东黄金、中金黄金</td></tr>
 <tr><td class="mx-name">创新药</td><td class="shock-mid">中</td><td class="dir-bear">利空</td><td class="dir-bear">利空</td><td class="num">1</td><td class="logic">创新药板块1条新闻，方向以利空为主</td><td class="num tickers">百济神州、药明康德、恒瑞医药</td></tr>
-<tr><td class="mx-name">黄金</td><td class="shock-weak">弱</td><td class="dir-bull">利好</td><td class="dir-flat">中性</td><td class="num">4</td><td class="logic">黄金板块4条新闻，方向以利好为主</td><td class="num tickers">紫金矿业、山东黄金、中金黄金</td></tr>
 <tr><td class="mx-name">光模块</td><td class="shock-weak">弱</td><td class="dir-flat">中性</td><td class="dir-flat">中性</td><td class="num">1</td><td class="logic">光模块板块1条新闻，方向以中性为主。关注：【参议院高票通过五年农业法案 暂缓粮食救助计划新规两年】美国参议院周五以压倒性</td><td class="num tickers">中际旭创、新易盛、天孚通信</td></tr></tbody>
       </table>
     </div>
   </section>
 
   <footer class="foot">
-    基于多源财经 API 自动抓取 · Claude API 智能分析 + 中文翻译 · 每天更新（含周末）<br>
+    基于多源财经 API 自动抓取 · 关键词引擎自动分类 · 每天更新（含周末）<br>
     监控范围：半导体 / 光模块 / 创新药 / 黄金 &nbsp;|&nbsp; 包含韩国及美股半导体市场<br>
     <strong>免责声明：</strong>基于公开信息自动整理，不构成投资建议。股市有风险，投资需谨慎。
   </footer>
@@ -817,7 +932,7 @@ const REFRESH_URL = "https://1384887796-0ww1bkypy1.ap-guangzhou.tencentscf.com";
 // 勿在此写死密钥: 该值会被内联进公开页面,等同于直接发布
 const REFRESH_SECRET = "8d12ca84cba6f339f17425e8";
 const BASE = window.BASE || '';
-const PAGE_GENERATED_AT = "2026-12-19T01:09:20.363Z";
+const PAGE_GENERATED_AT = "2026-12-19T04:30:52.086Z";
 const PHASE_CN = { fetch: '抓取新闻', analyze: 'AI 分析', 'analyze-kw': '关键词引擎', chart: '图表数据', write: '写入文件', commit: '提交 git', push: '推送 git', cloud: '云端构建', done: '完成', skipped: '空报告,跳过推送', error: '失败' };
 let refreshStartedAt = 0;
 let refreshTimer = null;
