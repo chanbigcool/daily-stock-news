@@ -32,14 +32,16 @@ export const CONFIG = {
     // 实测(阶段 A):3 页 ×100 条、跨板块,当日可入板块 36 条,是候选里增量最大的一个。
     // 它是**滚动快讯流**(3 页约覆盖 10 小时),所以早上构建时当日条数会明显少于晚间。
     { name: '同花顺快讯', url: 'https://news.10jqka.com.cn/tapp/news/push/stock/?page=1&tag=&track=website&pagesize=100', pages: 3, enabled: true },
-    { name: '华尔街见闻', url: 'https://api-one.wallstcn.com/apiv1/content/lives?channel=global-channel&limit=100', enabled: true },
+    // ⚠ 2026-12-30 起旧域名 api-one.wallstcn.com 已 DNS 解析不到(NXDOMAIN,403/连接失败),
+    // 同接口迁到 api-one-wscn.awtmt.com(实测返回 200、100 条、最新条目为当前时间)。
+    { name: '华尔街见闻', url: 'https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&limit=100', enabled: true },
     // 华尔街见闻医药频道 — 专门的创新药新闻源（礼来/百济/诺和诺德/药明康德等）
     // 2026-09-12 停用：该频道返回 HTTP 200 + 100 条,但最新一条停在 4 天前(半年前的
     // 存量池),当日产出一直是 0 —— 创新药板块实际靠其他 API 供量。它每天都会
     // 命中 health 的「源内容陈旧」判 degraded,进而每次构建发一条微信告警。找到替代
     // 的医药专用源后改回 true 即可(抓取器 fetchWallStreetCNInfoFlow 一并保留)。
     // 2026-10-15 复核:当日仍只有 1 条、最新 9 小时前 —— 确认仍停更,维持 false。
-    { name: '华尔街见闻医药', url: 'https://api-one.wallstcn.com/apiv1/content/information-flow?channel=medicine&client=pc&limit=100', enabled: false },
+    { name: '华尔街见闻医药', url: 'https://api-one-wscn.awtmt.com/apiv1/content/information-flow?channel=medicine&client=pc&limit=100', enabled: false },
   ],
   // 单源总量兜底(不是每页上限):新浪 6 页 ×100 是当前最大的一源,取 300 留余量。
   apiSourceMaxItems: 300,

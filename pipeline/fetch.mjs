@@ -68,6 +68,11 @@ function newestTime(items) {
   return max || null;
 }
 
+// 完整浏览器 UA —— 同花顺 2026-12-30 起对裸 `Mozilla/5.0` 直接返回 403
+// {"status_code":403,"status_msg":"Access Denied"},换带 Chrome 版本的完整串实测 3/3 返回 200。
+// 华尔街见闻一并使用,避免同样是 UA 校验收紧时再挂一次。
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 // ── 直接 API 抓取器 ──────────────────────────────────────
 
 // 抓取器一律**不吞异常**:失败就让它冒泡到 fetchAllNews 的 allSettled,那里会按
@@ -183,7 +188,7 @@ export async function fetch10jqkaNews(source) {
     for (let p = 1; p <= pages; p++) {
       const url = source.url.replace(/([?&]page=)\d+/, `$1${p}`);
       const resp = await fetchWithRetry(url, {
-        headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': 'https://news.10jqka.com.cn/' },
+        headers: { 'User-Agent': BROWSER_UA, 'Referer': 'https://news.10jqka.com.cn/' },
         signal: AbortSignal.timeout(CONFIG.apiTimeoutMs),
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -210,7 +215,7 @@ export async function fetch10jqkaNews(source) {
 
 export async function fetchWallStreetCNNews(source) {
   const resp = await fetch(source.url, {
-    headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': 'https://wallstreetcn.com/' },
+    headers: { 'User-Agent': BROWSER_UA, 'Referer': 'https://wallstreetcn.com/' },
     signal: AbortSignal.timeout(CONFIG.apiTimeoutMs),
   });
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -228,7 +233,7 @@ export async function fetchWallStreetCNNews(source) {
 // WallstreetCN information-flow endpoint — items wrapped as { resource: {...} }
 export async function fetchWallStreetCNInfoFlow(source) {
   const resp = await fetch(source.url, {
-    headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': 'https://wallstreetcn.com/' },
+    headers: { 'User-Agent': BROWSER_UA, 'Referer': 'https://wallstreetcn.com/' },
     signal: AbortSignal.timeout(CONFIG.apiTimeoutMs),
   });
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
