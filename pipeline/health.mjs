@@ -15,6 +15,12 @@ import { beijingHour } from './utils.mjs';
 // 由轻到重;level 取所有命中规则里最重的一档
 const SEVERITY = { ok: 0, degraded: 1, failed: 2 };
 
+// 北京时间的星期几(0=周日 … 6=周六)。用来判断周末:周末/节假日 A 股休市,
+// 财经快讯里能过板块过滤的当日新闻天然稀薄,不能拿工作日的下限去量。
+function beijingWeekday(now = Date.now()) {
+  return new Date(now + 8 * 3600000).getUTCDay();
+}
+
 // stats 来自 fetchAllNews();kept/analyzed 由构建脚本在清洗后回填。
 // now 可注入,便于单测两条与时钟相关的规则:规则 1 的日界宽限、规则 6 的源内容陈旧。
 // 返回 { level, issues, summary, counts }。
@@ -24,6 +30,7 @@ export function evaluateHealth(stats = {}, { kept = 0, analyzed = 0, now = Date.
   const minApiSources = cfg.minApiSources ?? 3;
   const maxStaleHours = cfg.maxStaleHours ?? 48;
   const dayStartGraceHours = cfg.dayStartGraceHours ?? 6;
+  const weekendMinKeptFactor = cfg.weekendMinKeptFactor ?? 0.5;
 
   const api = stats.api || { total: 0, okSources: 0, failSources: 0, items: 0 };
   const sources = Array.isArray(stats.sources) ? stats.sources : [];
@@ -42,11 +49,21 @@ export function evaluateHealth(stats = {}, { kept = 0, analyzed = 0, now = Date.
   // 所以下限按已过时长折算 —— 09:00 为 4、12:30 为 6、20:00 为 9,23:59 封顶回 10。
   // 北京 0-6 点仍整条跳过:那时折算下限只有 1-3,日界刚翻篇,0-5 条是常态
   // (09-12 起 266 次构建的 22 次红灯里有 19 次来自这个时段)。
+  //
+  // 周末再乘一个系数(2027-01-02 周六/元旦假期 14:00 实测):6 个源全部健康、
+  // 云函数抓到 1236 条,但当日过板块过滤的只有 5 条 —— 按 14:00 折算下限 6 被误判
+  // failed。周末/假期休市,当日口径本来就稀薄(历史周末 20:00 档 16~39 条,
+  // 假期周六只剩个位数)。乘 0.5 后整日下限 5、14:00 为 3,真正的抓取故障
+  // (API 源报错/0 条)仍由规则 2-6 独立判定,不靠这一条兜底。
   const elapsedHours = beijingHour(now) + new Date(now).getUTCMinutes() / 60;
   const inDayStartGrace = elapsedHours < dayStartGraceHours;
-  const minKeptByNow = Math.max(1, Math.ceil(minKept * elapsedHours / 24));
+  const weekday = beijingWeekday(now);
+  const isWeekend = weekday === 0 || weekday === 6;
+  const effectiveMinKept = isWeekend ? minKept * weekendMinKeptFactor : minKept;
+  const minKeptByNow = Math.max(1, Math.ceil(effectiveMinKept * elapsedHours / 24));
   if (kept < minKeptByNow && !inDayStartGrace) {
-    flag('failed', 'low-volume', `当日仅 ${kept} 条新闻(下限 ${minKeptByNow},北京 ${beijingHour(now)} 点按已过时长折算)`);
+    const weekendNote = isWeekend ? `,周末下限×${weekendMinKeptFactor}` : '';
+    flag('failed', 'low-volume', `当日仅 ${kept} 条新闻(下限 ${minKeptByNow},北京 ${beijingHour(now)} 点按已过时长折算${weekendNote})`);
   }
 
   // 2. 直连 API 成功源数过少
@@ -91,6 +108,8 @@ export function evaluateHealth(stats = {}, { kept = 0, analyzed = 0, now = Date.
     elapsedHours: Number(elapsedHours.toFixed(2)),
     // 宽限窗口内 kept 天然趋近 0,展示层要能说清「这不是异常」而不是干看着 0。
     dayStartGrace: inDayStartGrace,
+    // 周末口径(下限已乘系数)要在回看时看得出来,免得误读成「工作日也这么松」。
+    weekend: isWeekend,
   };
 
   const graceNote = inDayStartGrace ? `(北京 ${beijingHour(now)} 点,日界宽限中)` : '';

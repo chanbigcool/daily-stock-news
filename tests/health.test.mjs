@@ -146,6 +146,41 @@ test('evaluateHealth:折算下限封顶为整日 minKept(23:59 仍是 10)', () =
   assert.equal(h.level, 'failed');
 });
 
+// ── 规则 1:周末/节假日折算 ──────────────────────────────
+// 2027-01-02 周六(元旦假期)14:00:6 个源全部健康、原始 1236 条,当日过板块过滤的
+// 只有 5 条 → 工作日口径的折算下限 6 误判 failed。周末下限乘 weekendMinKeptFactor。
+
+const BJ_SAT_14 = Date.UTC(2027, 0, 2, 14) - 8 * 3600000; // 2027-01-02 周六 14:00 北京
+
+test('evaluateHealth:周六 14:00 的 5 条不再误报(周末下限 3)', () => {
+  const h = evaluateHealth(mkStats(), { kept: 5, analyzed: 5, now: BJ_SAT_14 });
+  assert.equal(h.level, 'ok');
+  assert.ok(!h.issues.some(i => i.code === 'low-volume'));
+  assert.equal(h.counts.minKept, 3);
+  assert.equal(h.counts.weekend, true);
+});
+
+test('evaluateHealth:周六 14:00 低于周末下限仍判 failed(2 < 3)', () => {
+  const h = evaluateHealth(mkStats(), { kept: 2, analyzed: 2, now: BJ_SAT_14 });
+  assert.equal(h.level, 'failed');
+  assert.match(h.issues.find(i => i.code === 'low-volume').message, /周末下限/);
+});
+
+test('evaluateHealth:周日 20:00 折算下限为 5(整日 5 × 20/24)', () => {
+  const BJ_SUN_20 = Date.UTC(2027, 0, 3, 20) - 8 * 3600000;
+  assert.equal(evaluateHealth(mkStats(), { kept: 5, analyzed: 5, now: BJ_SUN_20 }).counts.minKept, 5);
+  const h = evaluateHealth(mkStats(), { kept: 4, analyzed: 4, now: BJ_SUN_20 });
+  assert.equal(h.level, 'failed');
+});
+
+test('evaluateHealth:工作日不吃周末系数(周四 14:00 下限仍 6)', () => {
+  const BJ_THU_14 = Date.UTC(2026, 9, 15, 14) - 8 * 3600000; // 2026-10-15 周四
+  const h = evaluateHealth(mkStats(), { kept: 5, analyzed: 5, now: BJ_THU_14 });
+  assert.equal(h.counts.weekend, false);
+  assert.equal(h.counts.minKept, 6);
+  assert.equal(h.level, 'failed');
+});
+
 test('evaluateHealth:宽限窗口内真故障照判(API 全灭仍 degraded)', () => {
   const h = evaluateHealth(mkStats({
     api: { total: API_TOTAL, okSources: 0, failSources: API_TOTAL, items: 0 },
