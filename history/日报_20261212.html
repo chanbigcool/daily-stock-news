@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行业板块日报 · 2026-12-12</title>
+<style>
+  :root{
+    --bg:#fff; --hover:#f9fafc; --chip:#eceff5; --tint:#f7f8f9;
+    --ink:#222; --ink2:#383838; --link:#555; --muted:#999; --faint:#b3b3b3;
+    --rule:#e6e7ea; --rule2:#f0f0f0;
+    --red:#de0422; --green:#13a85b;
+    --g1:#999; --g2:#d9d9d9; --track:#efefef;
+    --mono:"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+  .bull{color:var(--red);}
+  .bear{color:var(--green);}
+  .neutral{color:var(--muted);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+  a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;animation:none!important;}}
+  .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 28px;}
+
+  /* 顶部工具条 + 主导航 */
+  .topbar{border-bottom:1px solid var(--rule2);font-size:13px;color:#6a6a6a;}
+  .topbar .wrap{display:flex;align-items:center;gap:26px;min-height:44px;padding-top:5px;padding-bottom:5px;flex-wrap:wrap;}
+  .topbar .tb-links{display:flex;align-items:center;gap:26px;}
+  .topbar a:hover{color:var(--red);}
+  .topbar a.on{color:var(--ink);font-weight:600;}
+  .tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);white-space:nowrap;}
+  .tb-right label{font-size:12px;color:var(--muted);}
+  #historySelect{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--rule);background:#fff;color:var(--ink);max-width:128px;}
+  #today-btn{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--rule);background:#fff;color:var(--ink2);cursor:pointer;}
+  #today-btn:hover{border-color:var(--ink);color:var(--ink);}
+  .src-tag{font-size:11.5px;color:var(--muted);border:1px solid var(--rule);padding:2px 8px;white-space:nowrap;}
+  .refresh-btn{min-width:84px;text-align:center;padding:5px 14px;font:inherit;font-size:12px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--ink);cursor:pointer;transition:background .15s,color .15s;}
+  .refresh-btn:hover{background:var(--ink);color:#fff;}
+  .refresh-btn:disabled{color:var(--muted);border-color:var(--rule);cursor:progress;animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  @media(prefers-reduced-motion:reduce){.refresh-btn:disabled{animation:none;}}
+  .refresh-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:999;padding:9px 18px;font-size:12.5px;font-weight:600;color:#fff;transition:opacity .3s;}
+  .toast-ok{background:var(--green);}
+  .toast-err{background:var(--red);}
+
+  .nav{border-bottom:1px solid var(--rule);}
+  .nav .wrap{display:flex;align-items:center;height:64px;}
+  .brand{font-size:24px;font-weight:800;letter-spacing:-.6px;margin:0 40px 0 0;white-space:nowrap;}
+  .brand em{font-style:normal;color:var(--red);}
+  .nav-links{display:flex;gap:32px;}
+  .nav-links a{font-size:18px;color:#4d4d4d;line-height:1;}
+  .nav-links a:hover{color:var(--red);}
+  .nav-right{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;}
+  .nav-right b{color:var(--ink);font-weight:600;}
+
+  /* 今日复盘:全页导语 */
+  .market-summary{display:flex;gap:16px;margin:22px 0 0;padding:16px 18px 17px 16px;border-left:3px solid var(--red);background:var(--tint);}
+  .ms-label{flex:none;font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:.08em;padding-top:4px;white-space:nowrap;}
+  .market-summary p{font-size:15px;line-height:1.75;color:var(--ink);max-width:76ch;text-wrap:pretty;}
+  .market-summary b{font-weight:700;font-variant-numeric:tabular-nums;}
+
+  /* 三栏。中栏留给正文,左右两栏按「能放下 2 列指数 + 5 字板块名」定宽 */
+  .cols{display:grid;grid-template-columns:288px minmax(0,1fr) 264px;gap:26px;align-items:start;padding-top:22px;}
+  .feed,.quotes,.rail,.maincol{min-width:0;}
+  .ph{display:flex;align-items:center;gap:8px;height:48px;border-top:2px solid var(--ink);}
+  .ph h2{margin:0;font-size:16px;font-weight:700;line-height:1;}
+  .ph .note{margin-left:auto;font-size:12px;color:var(--muted);font-weight:400;}
+  .ph .more{font-size:12px;color:var(--muted);font-weight:400;}
+
+  /* 左栏 */
+  .qsec{padding:11px 0 9px;border-bottom:1px solid var(--rule);}
+  .qsec-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;}
+  .sc{font:inherit;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;min-width:0;flex:1;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;}
+  .sc:hover .qname{color:var(--red);}
+  .sc[aria-pressed="true"] .qname{color:var(--red);}
+  .qname{font-size:16px;font-weight:700;line-height:1.3;}
+  .sc-badges{display:inline-flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;}
+  .qchg{font-size:15px;font-weight:700;flex:none;}
+  .qetf{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:4px 9px;margin-bottom:3px;background:var(--chip);font-size:12px;line-height:20px;transition:background-color .12s ease,color .12s ease;}
+  .qetf:hover{background:var(--red);color:#fff;}
+  .qetf:hover .qcode,.qetf:hover .qetf-name,.qetf:hover .qchg{color:#fff;}
+  .qcode{font-family:var(--mono);font-size:10.5px;color:var(--muted);}
+  .qetf-name{color:var(--ink2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .qetf .qchg{font-weight:700;}
+  .qstats{margin-top:14px;}
+  .qstats div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule2);font-size:12px;color:var(--muted);}
+  .qstats div:last-child{border-bottom:0;}
+  .qstats b{font-weight:700;color:var(--ink);}
+  .qstats b.bull{color:var(--red);}
+  .qstats b.bear{color:var(--green);}
+  .qfoot{margin-top:10px;font-size:11px;line-height:1.7;color:var(--faint);}
+  /* 左栏:大盘指数带。徽标颜色跟涨跌色相反:下行=绿、上行=红,与行情同源 */
+  .mkt{padding:11px 0 12px;border-bottom:1px solid var(--rule);}
+  .mkt-top{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+  .mkt-regime{font-size:12px;font-weight:700;line-height:1;padding:4px 8px;color:#fff;background:var(--muted);white-space:nowrap;}
+  .mkt-regime.down{background:var(--green);}
+  .mkt-regime.up{background:var(--red);}
+  .mkt-note{margin-left:auto;font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;}
+  .mkt-idx{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:3px 0;font-size:12px;transition:background-color .12s ease;}
+  .mkt-idx:hover{background:var(--hover);}
+  .mkt-name{color:var(--ink2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .mkt-idx b{font-weight:700;flex:none;}
+  .mkt-foot{margin-top:9px;font-size:11px;line-height:1.65;color:var(--faint);}
+
+  /* 全球市场:中栏尾部的「外部参照」带。日韩与美股分列,涨跌条以 0 为中点向两侧长,
+     长度按当日全场最大振幅归一 —— 跨市场之间也能横向比幅度。 */
+  .global{margin-top:22px;}
+  .gl-brief{margin:0 0 14px;padding:11px 14px;background:var(--tint);border-left:2px solid var(--red);font-size:13px;line-height:1.75;color:var(--ink2);}
+  .gl-brief b{font-weight:700;font-variant-numeric:tabular-nums;}
+  .gl-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;}
+  .gl-col{min-width:0;}
+  .gl-h{display:flex;align-items:baseline;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink);}
+  .gl-t{margin-left:auto;font-weight:400;font-size:10.5px;color:var(--faint);white-space:nowrap;letter-spacing:0;}
+  .gl-row{display:grid;grid-template-columns:76px minmax(40px,1fr) 62px;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--rule2);font-size:12.5px;line-height:1.4;}
+  .gl-row:last-child{border-bottom:0;}
+  .gl-name{color:var(--ink2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .gl-chg{text-align:right;font-weight:700;}
+  .gl-bar{position:relative;height:8px;background:var(--track);}
+  .gl-bar::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#c9c9c9;}
+  .gl-bar i{position:absolute;top:0;height:100%;min-width:1px;}
+  .gl-bar i.p{left:50%;background:var(--red);}
+  .gl-bar i.n{right:50%;background:var(--green);}
+  .gl-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--rule2);font-size:11px;line-height:1.7;color:var(--faint);}
+
+  /* 徽标 */
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;}
+  .badge::before{content:'';width:4px;height:4px;background:currentColor;flex:none;}
+  .badge-bull{color:var(--red);}
+  .badge-bear{color:var(--green);}
+  .badge-neutral{color:var(--muted);}
+  .badge-mixed{color:var(--muted);}
+  .dir-legend{margin:12px 0 0;padding:9px 12px;background:var(--tint);border-left:2px solid var(--rule);font-size:12px;line-height:1.7;color:var(--link);}
+  .dir-legend b{color:var(--ink);font-weight:700;margin:0 2px;}
+
+  /* 中栏 */
+  .lead{padding:6px 0 18px;border-bottom:1px solid var(--rule);}
+  .lead h2{margin:0;font-size:27px;line-height:1.42;font-weight:700;letter-spacing:-.3px;color:var(--ink);text-wrap:balance;}
+  .flag{display:inline-block;background:var(--red);color:#fff;font-size:15px;font-weight:400;font-style:normal;line-height:1;padding:4px 5px;margin-right:8px;vertical-align:3px;letter-spacing:.02em;}
+  .lead .meta{margin:9px 0 8px;font-size:12px;color:var(--muted);}
+  .lead p{margin:0;font-size:15px;line-height:1.75;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .top-item{padding:14px 0 13px;border-bottom:1px solid var(--rule);}
+  .top-item h3{margin:0 0 6px;font-size:22px;line-height:1.4;font-weight:700;letter-spacing:-.2px;color:var(--ink);text-wrap:pretty;}
+  .top-item .meta{font-size:12px;color:var(--muted);}
+  .feed-empty{padding:28px 0;font-size:13px;color:var(--muted);}
+
+  /* 新闻流 */
+  .stream{margin-top:34px;}
+  .stream-bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:32px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);}
+  .stream-head{display:flex;align-items:baseline;gap:10px;padding:12px 0;white-space:nowrap;}
+  .stream-head h2{margin:0;font-size:16px;font-weight:700;}
+  .count{font-size:12px;color:var(--muted);}
+  .tabs{display:flex;gap:24px;margin-left:auto;align-self:stretch;align-items:center;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{background:none;border:0;padding:14px 0;margin-bottom:-1px;font:inherit;font-size:14px;color:var(--link);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+  .tab b{margin-left:4px;font-size:11px;font-weight:400;color:var(--faint);font-variant-numeric:tabular-nums;}
+  .tab:hover{color:var(--ink);}
+  .tab.on{color:var(--red);font-weight:700;border-bottom-color:var(--red);}
+  .tab.on b{color:var(--red);}
+  .grp{margin-top:26px;}
+  .grp[hidden]{display:none!important;}
+  .grp-head{display:flex;align-items:baseline;gap:10px;padding:0 0 10px;border-bottom:2px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink);}
+  .grp-head i{font-style:normal;font-size:11px;font-weight:400;color:var(--muted);}
+  .grp-head b{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);font-family:var(--mono);}
+  .grp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:52px;align-items:start;}
+  .scol{min-width:0;position:relative;}
+  .scol+.scol::before{content:"";position:absolute;left:-26px;top:2px;bottom:0;width:1px;background:var(--rule);}
+  .item{border-bottom:1px solid var(--rule);}
+  .item[hidden]{display:none!important;}
+  .item>summary{display:grid;grid-template-columns:42px minmax(0,1fr) 14px;cursor:pointer;list-style:none;padding:10px 6px 10px 0;transition:background-color .12s ease;}
+  .item>summary::-webkit-details-marker{display:none;}
+  .item>summary::after{content:"+";font-family:var(--mono);font-size:14px;line-height:22px;color:#c9c9c9;text-align:right;transition:color .12s ease;}
+  .item[open]>summary::after{content:"−";color:var(--red);}
+  .item>summary:hover{background:var(--hover);}
+  .item>summary:hover::after{color:var(--muted);}
+  .item .t{font-size:12px;color:var(--muted);text-align:right;padding:2px 8px 0 0;font-family:var(--mono);}
+  .item .c{display:block;min-width:0;}
+  .item .title{display:block;font-size:14px;line-height:22px;color:var(--ink2);}
+  .item.high .title{font-size:15px;font-weight:700;color:var(--ink);}
+  .item.key .title{font-size:16px;font-weight:700;color:var(--ink);}
+  .item .summary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:20px;color:#777;margin-top:2px;}
+  .item[open] .summary{display:none;}
+  .item .meta{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+  .flag.sm{font-size:11px;padding:1px 5px;margin-right:6px;vertical-align:1px;}
+  .item .detail{padding:2px 0 14px 42px;font-size:13px;line-height:1.75;color:var(--link);}
+  .item .detail p{margin:0 0 6px;}
+  .item .detail .dl{font-size:11px;color:var(--muted);margin-right:5px;}
+  .item .detail .dim{color:var(--muted);}
+  .item .detail .src{color:var(--red);border-bottom:1px solid currentColor;padding-bottom:1px;}
+  .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 8px;}
+  .dgrid>div{display:flex;flex-direction:column;gap:1px;}
+  .dgrid .dl{margin:0;}
+  .dgrid b{font-size:12.5px;color:var(--ink2);}
+  .dsec{margin:0 0 7px;}
+  .dlist{margin:2px 0 0;padding-left:16px;font-size:12.5px;}
+  .dlist li{margin-bottom:2px;}
+  .related li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .related a{color:var(--link);font-family:var(--mono);font-size:12px;}
+  .related a:hover{text-decoration:underline;}
+  .ev-src{display:inline-flex;flex-wrap:wrap;gap:4px;}
+  .ev-src-badge{font-size:11px;padding:1px 6px;background:var(--tint);color:var(--link);border:1px solid var(--rule);white-space:nowrap;}
+  .stream-empty{padding:30px 0;text-align:center;font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule);}
+  .stream-empty[hidden]{display:none!important;}
+  .stream-end{padding:18px 0 2px;font-size:12px;color:var(--muted);text-align:center;border-top:1px solid var(--rule);margin-top:22px;}
+  .stream-end b{color:var(--link);}
+
+  /* 右栏 */
+  .rail-dist{margin-top:20px;}
+  .points{list-style:none;margin:0;padding:6px 0 0;}
+  .points li{position:relative;padding-left:13px;font-size:13px;line-height:1.75;color:var(--ink2);margin-bottom:9px;}
+  .points li::before{content:"•";position:absolute;left:0;top:0;color:var(--muted);font-size:15px;}
+  .points li b{font-weight:700;color:var(--ink);margin-right:3px;}
+  .mini{padding:13px 0;border-bottom:1px solid var(--rule);}
+  .mini:last-child{border-bottom:0;}
+  .mini h3{margin:0 0 2px;font-size:14px;font-weight:700;color:var(--ink);}
+  .mini .sub{font-size:11px;color:var(--muted);margin-left:4px;font-weight:400;}
+  .stack{display:flex;height:12px;margin:11px 0 9px;background:var(--track);}
+  .stack i{display:block;}
+  .f-red{background:var(--red);}
+  .f-green{background:var(--green);}
+  .f-g1{background:var(--g1);}
+  .f-g2{background:var(--g2);}
+  .lgd{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;font-size:12px;color:var(--link);}
+  .lgd span{display:flex;align-items:center;gap:5px;}
+  .lgd i{width:7px;height:7px;display:inline-block;}
+  .lgd b{margin-left:auto;font-weight:700;color:var(--ink);}
+  .drow{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:7px;margin-top:8px;}
+  .dn{font-size:12px;color:var(--ink2);}
+  .db{display:flex;height:8px;background:var(--track);}
+  .db i{display:block;}
+  .dt{font-size:11px;color:var(--muted);text-align:right;}
+
+  /* 数据 */
+  .viz{margin-top:38px;}
+  .viz-card{padding:6px 0 18px;}
+  .vtitle{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:700;color:var(--ink);}
+  .vtitle span{font-size:12px;color:var(--muted);font-weight:400;}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 2px;}
+  .lg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--link);}
+  .lg i{width:16px;height:2px;display:inline-block;}
+  .lg b{font-weight:700;}
+  svg{display:block;width:100%;height:auto;}
+  svg.tchart{touch-action:pan-y;}
+  .only-narrow{display:none;}
+  .chart-plot{position:relative;}
+  .chart-plot .tip{position:absolute;z-index:3;width:178px;padding:9px 11px;background:#fff;border:1px solid var(--rule);pointer-events:none;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;}
+  .tip[hidden]{display:none;}
+  .tip-d{display:flex;justify-content:space-between;font-size:11px;color:var(--link);font-family:var(--mono);padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid var(--rule2);}
+  .tip-d span{color:var(--faint);font-family:inherit;}
+  .tip .tr{display:grid;grid-template-columns:7px 1fr auto 46px;gap:7px;align-items:baseline;padding:1.5px 0;}
+  .tip .tr i{width:7px;height:7px;display:block;}
+  .tip .tr span{color:var(--ink2);}
+  .tip .tr b{font-weight:700;color:var(--ink);}
+  .tip .tr em{font-style:normal;font-size:11px;text-align:right;}
+  .hint{margin-top:7px;font-size:11px;color:var(--faint);}
+  .base{stroke-width:1;stroke-dasharray:3 3;stroke:#e6e7ea;}
+  .tl{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;}
+  .lead-line{stroke-width:1;}
+  .axis{font-size:10px;fill:var(--faint);font-family:var(--mono);}
+  .endlab{font-size:11px;font-weight:700;fill:var(--ink2);}
+  .endlab .en{font-weight:600;}
+  table.heat{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;}
+  table.heat th{font-size:12px;font-weight:600;color:var(--link);text-align:center;padding:8px 6px;background:var(--hover);border:1px solid var(--rule);width:19.5%;}
+  table.heat thead th:first-child{text-align:left;padding-left:12px;width:22%;}
+  table.heat tbody th{font-size:13px;font-weight:700;color:var(--ink);text-align:left;padding:9px 12px;background:#fff;border:1px solid var(--rule);}
+  table.heat td{text-align:center;padding:10px 6px;border:1px solid var(--rule);font-family:var(--mono);font-variant-numeric:tabular-nums;}
+
+  /* 矩阵 */
+  .matrix{margin-top:38px;}
+  .matrix-scroll{overflow-x:auto;}
+  .matrix table{width:100%;border-collapse:collapse;margin-top:12px;min-width:720px;}
+  .matrix th{font-size:12px;font-weight:600;color:var(--link);text-align:left;padding:10px 12px;background:var(--hover);border-bottom:1px solid var(--rule);white-space:nowrap;}
+  .matrix td{padding:13px 12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:13px;color:var(--ink2);}
+  .matrix tbody tr:hover td{background:var(--hover);}
+  .matrix .mx-name{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .matrix .tickers{font-size:12px;color:var(--link);line-height:1.7;}
+  .matrix .logic{line-height:1.7;}
+  .shock-strong{color:var(--red);font-weight:700;}
+  .shock-mid{color:var(--ink2);font-weight:600;}
+  .shock-weak{color:var(--muted);}
+  .dir-bull{color:var(--red);font-weight:600;}
+  .dir-bear{color:var(--green);font-weight:600;}
+  .dir-flat{color:var(--muted);}
+  .dir-mixed{color:var(--muted);font-weight:600;}
+
+  /* 页脚 */
+  .foot{margin:36px 0 56px;padding-top:14px;border-top:1px solid var(--rule);font-size:11px;line-height:1.9;color:var(--faint);}
+  .foot b{color:var(--muted);font-weight:600;}
+
+  /* 锚点落点要让开吸顶的新闻流工具条 */
+  #news,#stream,#data,#matrix{scroll-margin-top:56px;}
+
+  /* 桌面宽屏:画布再放一档,左右栏各加宽,中栏行宽保持舒适 */
+  @media (min-width:1400px){
+    .wrap{max-width:1360px;padding:0 32px;}
+    .cols{grid-template-columns:312px minmax(0,1fr) 292px;gap:36px;}
+    .lead h2{font-size:30px;}
+    .top-item h3{font-size:23px;}
+    .grp-cols{column-gap:60px;}
+    .scol+.scol::before{left:-30px;}
+  }
+
+  @media (max-width:1080px){
+    .cols{grid-template-columns:250px minmax(0,1fr) 240px;gap:18px;}
+    .lead h2{font-size:25px;}
+    .top-item h3{font-size:21px;}
+  }
+  @media (max-width:900px){
+    main{display:flex;flex-direction:column;}
+    .cols{display:contents;}
+    /* 中栏整体是一个容器(要闻 + 全球市场),display:contents 后要自己接管排序 */
+    .maincol{order:1;margin-top:24px;}
+    .feed{order:0;margin-top:0;}
+    .quotes{order:2;margin-top:30px;}
+    .rail{order:3;margin-top:30px;}
+    .stream{order:4;margin-top:28px;}
+    .viz{order:5;}
+    .matrix{order:6;}
+    .foot{order:7;}
+    .nav-links{gap:22px;}
+    .nav-links a{font-size:16px;}
+    .brand{margin-right:26px;font-size:22px;}
+  }
+  @media (max-width:860px){
+    .grp-cols{display:block;}
+    .scol+.scol::before{display:none;}
+  }
+  @media (max-width:720px){
+    .topbar .wrap{gap:10px;}
+    .topbar .tb-links{display:none;}
+    .tb-right{margin-left:0;flex-wrap:wrap;gap:8px;white-space:normal;}
+    .nav .wrap{height:56px;}
+    .nav-links{display:none;}
+    .nav-right{font-size:11px;}
+    .nav-right .gen-note{display:none;}
+    .brand{font-size:21px;margin-right:0;}
+    .wrap{padding:0 16px;}
+    .market-summary{flex-direction:column;gap:5px;margin-top:16px;padding:13px 14px 14px;}
+    .ms-label{padding-top:0;}
+    .market-summary p{font-size:14px;}
+    .lead h2{font-size:23px;line-height:1.45;}
+    .top-item h3{font-size:19px;}
+    .stream-bar{flex-wrap:wrap;gap:0;padding-top:12px;}
+    .stream-head{width:100%;padding:0;flex-wrap:wrap;white-space:normal;}
+    .count{font-size:11px;}
+    .tabs{width:100%;margin:8px 0 0;gap:16px;overflow-x:auto;}
+    .tab{padding:10px 0;}
+    .item>summary{grid-template-columns:40px minmax(0,1fr) 14px;padding-right:0;}
+    .item .detail{padding-left:40px;}
+    .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .only-wide{display:none;}
+    .only-narrow{display:block;}
+    /* 窄屏下亚太/美股各占一行,横向并排会把条形压到看不见 */
+    .gl-cols{grid-template-columns:1fr;gap:0;}
+    .gl-col+.gl-col{margin-top:16px;}
+    .foot{margin-bottom:36px;}
+  }
+</style>
+<script>
+(function(){
+  var p = window.location.pathname;
+  if (p.indexOf('/history/') >= 0) p = p.slice(0, p.indexOf('/history/'));
+  else if (p.slice(-5) === '.html') p = p.slice(0, p.lastIndexOf('/'));
+  else if (p.slice(-1) === '/') p = p.slice(0, -1);
+  window.BASE = p;
+})();
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-links">
+      <a class="on" href="#" onclick="goToday();return false;">今日日报</a>
+      <a href="#" onclick="location.href=(window.BASE||'')+'/db.html';return false;">数据查询</a>
+      <a href="#" onclick="location.href=(window.BASE||'')+'/history/index.html';return false;">历史存档</a>
+    </span>
+    <span class="tb-right">
+      <label for="historySelect">历史</label>
+      <select id="historySelect" onchange="showHistoryDate()"><option value="">选择日期</option></select>
+      <button type="button" id="today-btn" onclick="goToday()">今天</button>
+      <span class="src-tag">Claude API 分析 + 中文翻译</span>
+      <button type="button" class="refresh-btn" onclick="triggerRefresh()" title="手动刷新日报">刷新日报</button>
+    </span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <h1 class="brand">行业板块<em>日报</em></h1>
+    <nav class="nav-links">
+      <a href="#news">要闻</a>
+      <a href="#stream">新闻流</a>
+      <a href="#data">数据</a>
+      <a href="#matrix">板块矩阵</a>
+    </nav>
+    <div class="nav-right"><b>2026-12-12</b>　周六　·　30 条<span class="gen-note">　·　更新 2026-12-12 20:07:15（北京时间）</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="market-summary">
+    <span class="ms-label">今日复盘</span>
+    <p>芯片元器件涨价，RISC-V渗透率提升，费城指数涨<b>4%</b>，但半导体ETF跌<b>-3.6%</b>；美国政治新闻与光模块产业无直接关联；国内金饰价格集体上涨10-18元/克。</p>
+  </div>
+
+  <div class="cols">
+    <aside class="quotes">
+    <div class="ph"><h2>大盘</h2><span class="note">当日收盘</span></div><div class="mkt">
+    <div class="mkt-top">
+      <span class="mkt-regime flat" title="沪深300 5日 −0.40% · 20日 −0.66% · 距60日高点 −12.21% · 7指数 7跌 0涨 · 全市场 2923涨 / 2479跌 / 180平">分化 · 偏弱</span>
+      <span class="mkt-note">2923涨 / 2479跌</span>
+    </div>
+    <div class="mkt-grid"><div class="mkt-idx" title="上证 3629.1">
+        <span class="mkt-name">上证</span>
+        <b class="num bear">−0.65%</b>
+      </div><div class="mkt-idx" title="深成 10684.36">
+        <span class="mkt-name">深成</span>
+        <b class="num bear">−1.03%</b>
+      </div><div class="mkt-idx" title="创业板 2316.96">
+        <span class="mkt-name">创业板</span>
+        <b class="num bear">−0.96%</b>
+      </div><div class="mkt-idx" title="沪深300 3989.75">
+        <span class="mkt-name">沪深300</span>
+        <b class="num bear">−0.68%</b>
+      </div><div class="mkt-idx" title="中证500 6486.88">
+        <span class="mkt-name">中证500</span>
+        <b class="num bear">−1.14%</b>
+      </div><div class="mkt-idx" title="中证1000 6135.91">
+        <span class="mkt-name">中证1000</span>
+        <b class="num bear">−0.84%</b>
+      </div><div class="mkt-idx" title="北证50 810.76">
+        <span class="mkt-name">北证50</span>
+        <b class="num bear">−1.58%</b>
+      </div></div>
+    <div class="mkt-foot">沪深300 5日 −0.40% · 20日 −0.66% · 距60日高点 −12.21% · 7指数 7跌 0涨</div>
+  </div>
+    <div class="ph"><h2>板块行情</h2><span class="note">当日收盘</span></div>
+    <div class="qsec">
+      <div class="qsec-top">
+        <button type="button" class="sc" data-sector="半导体" data-cat="semi" aria-label="只看半导体新闻" aria-pressed="false">
+          <span class="qname">半导体</span>
+          <span class="sc-badges"><span class="badge badge-bear" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利空</span><span class="badge badge-bull" title="次日倾向：只由新闻内容研判，未经行情校准">次日 利好</span></span>
+        </button>
+        <span class="qchg num bear">−3.59%</span>
+      </div>
+      <div class="qetf" title="芯片ETF华夏 159995 · 净值 0.877"><span class="qcode num">159995</span><span class="qetf-name">芯片ETF华夏</span><span class="qchg num bear">−3.73%</span></div><div class="qetf" title="芯片ETF国泰 512760 · 净值 0.867"><span class="qcode num">512760</span><span class="qetf-name">芯片ETF国泰</span><span class="qchg num bear">−3.45%</span></div><div class="qetf" title="科创芯片ETF嘉实 588200 · 净值 0.913"><span class="qcode num">588200</span><span class="qetf-name">科创芯片ETF嘉实</span><span class="qchg num bear">−3.59%</span></div>
+    </div><div class="qsec">
+      <div class="qsec-top">
+        <button type="button" class="sc" data-sector="光模块" data-cat="optics" aria-label="只看光模块新闻" aria-pressed="false">
+          <span class="qname">光模块</span>
+          <span class="sc-badges"><span class="badge badge-neutral" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 中性</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
+        </button>
+        <span class="qchg num bear">−1.89%</span>
+      </div>
+      <div class="qetf" title="通信ETF华夏 515050 · 净值 0.619"><span class="qcode num">515050</span><span class="qetf-name">通信ETF华夏</span><span class="qchg num bear">−2.21%</span></div><div class="qetf" title="通信ETF国泰 515880 · 净值 0.402"><span class="qcode num">515880</span><span class="qetf-name">通信ETF国泰</span><span class="qchg num bear">−1.71%</span></div><div class="qetf" title="5GETF博时 159811 · 净值 1.902"><span class="qcode num">159811</span><span class="qetf-name">5GETF博时</span><span class="qchg num bear">−1.76%</span></div>
+    </div><div class="qsec">
+      <div class="qsec-top">
+        <button type="button" class="sc" data-sector="创新药" data-cat="pharma" aria-label="只看创新药新闻" aria-pressed="false">
+          <span class="qname">创新药</span>
+          <span class="sc-badges"><span class="badge badge-neutral" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 中性</span><span class="badge badge-neutral" title="次日倾向：只由新闻内容研判，未经行情校准">次日 中性</span></span>
+        </button>
+        <span class="qchg num bear">−0.75%</span>
+      </div>
+      <div class="qetf" title="创新药ETF广发 515120 · 净值 0.593"><span class="qcode num">515120</span><span class="qetf-name">创新药ETF广发</span><span class="qchg num bear">−0.84%</span></div><div class="qetf" title="创新药ETF南方 159858 · 净值 0.642"><span class="qcode num">159858</span><span class="qetf-name">创新药ETF南方</span><span class="qchg num bear">−0.77%</span></div><div class="qetf" title="创新药ETF银华 159992 · 净值 0.793"><span class="qcode num">159992</span><span class="qetf-name">创新药ETF银华</span><span class="qchg num bear">−0.63%</span></div>
+    </div><div class="qsec">
+      <div class="qsec-top">
+        <button type="button" class="sc" data-sector="黄金" data-cat="gold" aria-label="只看黄金新闻" aria-pressed="false">
+          <span class="qname">黄金</span>
+          <span class="sc-badges"><span class="badge badge-bear" title="今日复盘：板块方向以当日 ETF 实际涨跌校准">复盘 利空</span><span class="badge badge-bear" title="次日倾向：只由新闻内容研判，未经行情校准">次日 利空</span></span>
+        </button>
+        <span class="qchg num bear">−3.08%</span>
+      </div>
+      <div class="qetf" title="黄金ETF华安 518880 · 净值 7.473"><span class="qcode num">518880</span><span class="qetf-name">黄金ETF华安</span><span class="qchg num bear">−3.06%</span></div><div class="qetf" title="黄金ETF易方达 159934 · 净值 7.807"><span class="qcode num">159934</span><span class="qetf-name">黄金ETF易方达</span><span class="qchg num bear">−3.08%</span></div><div class="qetf" title="黄金ETF国泰 518800 · 净值 7.831"><span class="qcode num">518800</span><span class="qetf-name">黄金ETF国泰</span><span class="qchg num bear">−3.11%</span></div>
+    </div>
+    <div class="qstats">
+      <div><span>收录</span><b class="num">30</b></div>
+      <div><span>高影响</span><b class="num">2</b></div>
+      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利好</span><b class="num bull">6</b></div>
+      <div title="条目方向 = 这条新闻对基本面/政策的影响，不是涨跌预测；次日涨跌预测看板块矩阵的「次日倾向」"><span>利空</span><b class="num bear">6</b></div>
+    </div>
+    <div class="qfoot">涨跌幅为当日收盘口径；板块均值为组内 ETF 的简单平均。点击板块名可只看该板块新闻。</div>
+  </aside>
+    <div class="maincol">
+      <section id="news" class="feed">
+    <div class="ph"><h2>要闻</h2><span class="note">事件优先，跨板块选摘</span></div>
+    <article class="lead">
+    <h2><i class="flag">重点</i>AI需求外溢引发新一轮芯片元器件涨价</h2>
+    <div class="meta">半导体 · <span class="bull">利好</span> · 同花顺快讯 08:07</div>
+    <p>AI需求外溢引发新一轮芯片元器件涨价</p>
+  </article>
+    <article class="top-item">
+      <h3>美联储今年才第二次加息，交易员就开始讨论“加过头”，而利率曲线的倒挂，是否意味着市场又到重要拐点？</h3>
+      <div class="meta">黄金 · <span class="bear">利空</span> · 金十数据 12:16</div>
+    </article><article class="top-item">
+      <h3>市场消息：旨在避免美国政府于周六停摆的法案在参议院获得足够票数通过；投票仍在继续。</h3>
+      <div class="meta">光模块 · <span class="neutral">中性</span> · 金十数据 09:50</div>
+    </article><article class="top-item">
+      <h3>国家医保局：集采规则将不断优化，畸高价出局、畸低价不带量</h3>
+      <div class="meta">创新药 · <span class="neutral">中性</span> · 东方财富 10:03</div>
+    </article><article class="top-item">
+      <h3>中信证券：对美股科技股持谨慎的观点</h3>
+      <div class="meta">半导体 · <span class="neutral">分化</span> · 金十数据 14:58</div>
+    </article>
+  </section>
+      <section id="global" class="global">
+    <div class="ph"><h2>全球市场</h2><span class="note">外部参照 · 不参与大盘判定</span></div>
+    <p class="gl-brief">隔夜美股 3 涨 1 跌，<b class="bull">费半 +4.24%</b> 领涨；亚太全线下跌，<b class="bear">韩国综合 −5.36%</b> 领跌。</p>
+    <div class="gl-cols">
+      <div class="gl-col">
+      <div class="gl-h"><span>亚太</span><span class="gl-t">截至 12-11 14:33</span></div>
+      <div class="gl-row" title="日经225 44,946.64">
+      <span class="gl-name">日经225</span>
+      <span class="gl-bar"><i class="n" style="width:8.40%"></i></span>
+      <span class="gl-chg num bear">−0.90%</span>
+    </div><div class="gl-row" title="韩国综合 5,064.32 · 截至 2026-12-11 14:32">
+      <span class="gl-name">韩国综合</span>
+      <span class="gl-bar"><i class="n" style="width:50.00%"></i></span>
+      <span class="gl-chg num bear">−5.36%</span>
+    </div><div class="gl-row" title="韩国创业板 707.88 · 截至 2026-12-11 14:33">
+      <span class="gl-name">韩国创业板</span>
+      <span class="gl-bar"><i class="n" style="width:32.93%"></i></span>
+      <span class="gl-chg num bear">−3.53%</span>
+    </div>
+    </div>
+      <div class="gl-col">
+      <div class="gl-h"><span>美股</span><span class="gl-t">12-12 06:30 收盘</span></div>
+      <div class="gl-row" title="道琼斯 48,993.88 · 截至 2026-12-12 05:40">
+      <span class="gl-name">道指</span>
+      <span class="gl-bar"><i class="n" style="width:2.89%"></i></span>
+      <span class="gl-chg num bear">−0.31%</span>
+    </div><div class="gl-row" title="标普500 7,066.17 · 截至 2026-12-12 05:40">
+      <span class="gl-name">标普</span>
+      <span class="gl-bar"><i class="p" style="width:2.61%"></i></span>
+      <span class="gl-chg num bull">+0.28%</span>
+    </div><div class="gl-row" title="纳斯达克 23,587.96 · 截至 2026-12-12 06:30">
+      <span class="gl-name">纳指</span>
+      <span class="gl-bar"><i class="p" style="width:10.17%"></i></span>
+      <span class="gl-chg num bull">+1.09%</span>
+    </div><div class="gl-row" title="费城半导体 9,167.84 · 截至 2026-12-12 06:16">
+      <span class="gl-name">费半</span>
+      <span class="gl-bar"><i class="p" style="width:39.55%"></i></span>
+      <span class="gl-chg num bull">+4.24%</span>
+    </div>
+    </div>
+    </div>
+    <div class="gl-foot">亚太为当日收盘（韩股 14:30 后即收盘值），美股为北京时间凌晨收盘值；两者只作参照，不参与大盘判定。</div>
+  </section>
+    </div>
+    <aside class="rail">
+    <div class="ph"><h2>今日要点</h2><span class="more">AI 研判</span></div>
+    <ul class="points"><li>【半导体】RISC-V 2026年渗透率预计11.2%</li><li>【半导体】AI需求引发芯片元器件涨价，多家公司年内第三轮涨价</li><li>【光模块】美国政府停摆法案投票中，对光模块产业无直接影响</li><li>【黄金】国内金饰价格集体上涨10-18元/克</li><li>【黄金】SPDR Gold Trust持仓减少0.569吨</li></ul>
+    <div class="ph rail-dist"><h2>当日分布</h2><span class="more">30 条</span></div>
+    <div class="mini">
+      <h3>情绪<span class="sub">利好 / 利空 / 中性 / 分化</span></h3>
+      <div class="stack"><i class="f-red" style="width:20.00%"></i><i class="f-green" style="width:20.00%"></i><i class="f-g1" style="width:53.33%"></i><i class="f-g2" style="width:6.67%"></i></div>
+    <div class="lgd"><span><i class="f-red"></i>利好<b class="num">6</b></span><span><i class="f-green"></i>利空<b class="num">6</b></span><span><i class="f-g1"></i>中性<b class="num">16</b></span><span><i class="f-g2"></i>分化<b class="num">2</b></span></div>
+    </div>
+    <div class="mini">
+      <h3>方向<span class="sub">按板块</span></h3>
+      <div class="drow"><span class="dn">半导体</span><span class="db"><i class="f-red" style="width:35.29%"></i><i class="f-green" style="width:5.88%"></i><i class="f-g1" style="width:47.06%"></i><i class="f-g2" style="width:11.76%"></i></span><span class="dt num">17</span></div><div class="drow"><span class="dn">光模块</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:0.00%"></i><i class="f-g1" style="width:100.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">1</span></div><div class="drow"><span class="dn">创新药</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:14.29%"></i><i class="f-g1" style="width:85.71%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">7</span></div><div class="drow"><span class="dn">黄金</span><span class="db"><i class="f-red" style="width:0.00%"></i><i class="f-green" style="width:80.00%"></i><i class="f-g1" style="width:20.00%"></i><i class="f-g2" style="width:0.00%"></i></span><span class="dt num">5</span></div>
+    </div>
+    <div class="mini">
+      <h3>时间窗口<span class="sub">短期 / 中期</span></h3>
+      <div class="stack"><i class="f-g2" style="width:43.33%"></i><i class="f-g1" style="width:56.67%"></i></div>
+    <div class="lgd"><span><i class="f-g2"></i>短期<b class="num">13</b></span><span><i class="f-g1"></i>中期<b class="num">17</b></span></div>
+    </div>
+  </aside>
+  </div>
+
+  <section id="stream" class="stream">
+    <div class="stream-bar">
+      <div class="stream-head">
+        <h2>新闻流</h2>
+        <span class="count" id="streamCount">共 <span class="num">30</span> 条 · 按发布时间倒序</span>
+      </div>
+      <div class="tabs" id="streamFilter" role="group" aria-label="按板块筛选新闻"><button type="button" class="tab on" data-f="all" aria-pressed="true">全部<b>30</b></button><button type="button" class="tab" data-f="半导体" data-cat="semi" aria-pressed="false">半导体<b>17</b></button><button type="button" class="tab" data-f="光模块" data-cat="optics" aria-pressed="false">光模块<b>1</b></button><button type="button" class="tab" data-f="创新药" data-cat="pharma" aria-pressed="false">创新药<b>7</b></button><button type="button" class="tab" data-f="黄金" data-cat="gold" aria-pressed="false">黄金<b>5</b></button><button type="button" class="tab" data-f="key" aria-pressed="false">高影响<b>2</b></button></div>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="grp" data-session="weekend">
+      <div class="grp-head"><span>周六</span><i>休市 · 全天快讯</i><b class="num" data-gcount>30</b></div>
+      <div class="grp-cols"><div class="scol"><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">19:10</span>
+        <span class="c">
+          <span class="title">不止DeepSeek 多家头部大模型厂商正与昇腾展开合作</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>12月12日，在2026昇腾开源软件大会期间，针对昇腾与CUDA生态之间的差距，华为昇腾发言人表示，尽管双方芯片架构、集群架构存在天然差异，底层实现方式也有所不同，但经过过去几年的发展，尤其是近一年来的开源生态建设，双方在功能与使用效率上已基本相当。他还强调：“我们不是说去替代谁，而是在构建全新的生态体系。”随着软件生态的逐步完善，国内算力厂商与大模型厂商的合作也在进一步深化，从过去的模型迁移适配走向底层技术的联合创新。对于外界关注的昇腾与国内头部大模型厂商的合作进展，华为昇腾发言人表示，除了DeepSeek，其他大模型厂商也在围绕算子、推理、训练适配及超节点等层面与昇腾开展类似合作，各家进度不一，但预计在不远的未来将有更多新成果涌现。（每经）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcwrem5748418.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">18:13</span>
+        <span class="c">
+          <span class="title">卡塔尔与荷兰建立战略合作伙伴关系 聚焦半导体、AI等领域</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <summary>
+        <span class="t num">18:09</span>
+        <span class="c">
+          <span class="title">公募最新调仓路径聚焦CPO、半导体、高端装备三大主线</span>
+          <span class="summary">借由上市公司陆续发布回购公告，公募四季度以来调仓操作浮现。从现有披露情况来看，公募四季度调仓呈现三条主线：CPO、半导体、高端装备。在CPO上游材料环节，财通基</span>
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 同花顺快讯</span>
+        </span>
+      </summary>
+      <div class="detail"><p>公募最新调仓路径聚焦CPO、半导体、高端装备三大主线</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>回购信号·利好(+20分·回购/增持,大股东看好)</li><li>减持信号·利空(-20分·减持/解禁,筹码承压)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“回购”</li><li>“减持”</li></ul></div><p class="dim">回购·利好(20·回购/增持,大股东看好)+减持·利空(20·减持/解禁,筹码承压)</p><p><a class="src" href="https://news.10jqka.com.cn/20261212/c682820717.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <summary>
+        <span class="t num">14:58</span>
+        <span class="c">
+          <span class="title">中信证券：对美股科技股持谨慎的观点</span>
+          
+          <span class="meta">半导体 · <span class="neutral">分化</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">分化</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（实际执行未知）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>主权合作</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“马来西亚总理安瓦尔12月10日对美国企图进一步收紧对华芯片和算力出口管制明确表态”</li></ul></div><p class="dim">主权合作</p><p><a class="src" href="https://egs.stcn.com/news/detail/2372987.html" target="_blank" rel="noopener">原文 · 金十数据</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">14:28</span>
+        <span class="c">
+          <span class="title">民间智慧丨稳定发展的“密钥”</span>
+          
+          <span class="meta">半导体 · <span class="bull">利好</span> · 东方财富</span>
+        </span>
+      </summary>
+      <div class="detail"><p>民间智慧丨稳定发展的“密钥”</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利好(+8分·板块行情上涨)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“上涨”</li></ul></div><p class="dim">行情·利好(8·板块行情上涨)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p><p><a class="src" href="https://stock.eastmoney.com/news/11215,202612123954218315.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">13:05</span>
+        <span class="c">
+          <span class="title">炬芯科技将携手艾聆科技 推动端侧AI产业创新与规模化应用</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>12月12日，低功耗端侧AI芯片设计厂商炬芯科技与个人AI硬件领域头部Infra企业深圳市艾聆科技有限公司（简称“艾聆科技”）宣布深化战略合作关系。双方将聚焦个人AI硬件赛道，以炬芯科技低功耗端侧AI芯片平台ATS3085S4、ATS3089C、ATW6095系列为核心，携手艾聆科技面向AI Note便携录音、Always-On可穿戴记忆硬件和Personal Agent随身智能助手三大终端形态的方案落地，推进芯片平台与终端设计的深度协同，加速个人AI硬件的系列化开发与产业规模化应用。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvyhi2969659.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">12:48</span>
+        <span class="c">
+          <span class="title">软银已出售数据中心初创企业SkyVault</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>知情人士透露，软银在对一家数据中心企业SkyVault完成收购后，很快将其转手。知情人士称，孙正义从好友、英伟达首席执行官黄仁勋口中听闻SkyVault的发展潜力后，对这家公司产生兴趣。软银先对其投资，并于今年秋季完成收购。但此后不久，软银又把SkyVault卖回给原始创始人，终止合作。软银发言人表示：“软银集团持有SkyVault股份数月，现已全部退出。SkyVault的业务方向不再符合我们的目标，我们不会再和这家公司开展数据中心项目合作。”SkyVault如今由联合创始人持有。SkyVault发言人Riyaz Lalani表示，公司“无法解释软银退出投资的原因”。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvyhi2960893.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">12:30</span>
+        <span class="c">
+          <span class="title">国际汽联主席：F1需要一支中国车队，中国人民能够成事</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>随着FIA年度颁奖盛典在上海举行，本周赛车运动圈的诸多重量级人物空降申城。国际汽联主席穆罕默德·本·苏拉耶姆坦言：“中国对我们非常重要，不仅仅关乎许多在中国举行的赛事，中国在为全球产业提供装备，在这里有许多代工厂，可以按照FIA的标准满足全方位的需要，比如定制的油箱、安全带、座椅等这些在赛车中需要使用的部件，中国有很强大的供给能力。”除了对中国的产业能力不吝溢美之词之外，苏拉耶姆不忘补充一点，“中国人民的工作非常努力，他们能够成事。”（澎湃新闻）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvyhn5433331.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item high" data-sector="黄金" data-tier="high">
+      <summary>
+        <span class="t num">12:16</span>
+        <span class="c">
+          <span class="title">美联储今年才第二次加息，交易员就开始讨论“加过头”，而利率曲线的倒挂，是否意味着市场又到重要拐点？</span>
+          <span class="summary">这声警告最终会怎样传到黄金和美股身上？</span>
+          <span class="meta">黄金 · <span class="bear">利空</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><p>美联储今年才第二次加息，交易员就开始讨论“加过头”，而利率曲线的倒挂，是否意味着市场又到重要拐点？这声警告最终会怎样传到黄金和美股身上？</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>70%（拐点可能不实现）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>加息预期</li><li>黄金利空</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“交易员讨论“加过头””</li></ul></div><p class="dim">加息预期；黄金利空</p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">12:04</span>
+        <span class="c">
+          <span class="title">摩根士丹利邢自强：中国AI行业或将走出一条差异化发展路径</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://www.egsea.com/news/detail/2372996.html" target="_blank" rel="noopener">原文 · 金十数据</a></p></div>
+    </details></div><div class="scol"><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <summary>
+        <span class="t num">12:03</span>
+        <span class="c">
+          <span class="title">国内金饰价格集体上涨 涨幅约10元/克</span>
+          
+          <span class="meta">黄金 · <span class="bear">利空</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>价格行情</li><li>板块下跌</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“多家品牌足金饰品价格均较昨日上涨，涨幅在10-18元/克不等”</li></ul></div><p class="dim">价格行情；板块下跌</p></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <summary>
+        <span class="t num">10:13</span>
+        <span class="c">
+          <span class="title">中信证券：对于美股科技股持谨慎的观点</span>
+          
+          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>中信证券对于美股科技股持谨慎的观点。黄仁勋2026年11月12日离任、11月23日回归以及12月份的听证会标志美股科技股的定价逻辑由产业基本面转向“产业发展＋国际政治博弈的”双重影响。从对英伟达的影响来看，合规约束、创始人权威、产业信任、CEO精力分配四重因素使得AI产业发展的不确定性逐渐增强。同时全球AI CAPEX ROI、投资持续性等仍面临持续的挑战，不排除科技巨头在2026Q4财报中主动下修2027年CAPEX指引的可能，美股半导体硬件料将继续处于两难境地。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>资本开支信号·利好(+40分·上游资本开支上行,需求景气)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“capex”</li></ul></div><p class="dim">资本开支·利好(40·上游资本开支上行,需求景气)；体裁判定「观点/研报」,档位封顶「中」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvtyt4502600.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item normal" data-sector="半导体" data-tier="normal">
+      <summary>
+        <span class="t num">10:07</span>
+        <span class="c">
+          <span class="title">华为今年营收有望首次突破万亿元 昇腾发货量已超百万</span>
+          <span class="summary">12月12日，据来自华为官方“心声社区”的信息显示，华为轮值董事长徐直军在“2026全球核心供应伙伴大会”上表示，华为经受住了最严峻的考验，今年（2026年）公</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经 · 3 家报道</span>
+        </span>
+      </summary>
+      <div class="detail"><p>华为今年营收有望首次突破万亿元 昇腾发货量已超百万</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>业绩信号·利好(+90分)</li><li>技术信号·利好(+60分)</li><li>传闻信号·中性(±15分)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“翻倍”</li><li>“突破”</li><li>“有望”</li></ul></div><p class="dim">业绩·利好(90)+技术·利好(60)+传闻·中性(15)；体裁判定「观点/研报」,档位封顶「中」</p><div class="dsec"><span class="dl">来源聚合（3 家）</span><span class="ev-src"><span class="ev-src-badge">东方财富</span><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">同花顺快讯</span></span></div><div class="dsec"><span class="dl">相关报道（5 篇）</span><ul class="dlist related"><li><a href="https://finance.eastmoney.com/news/1355,202612123954200670.html" target="_blank" rel="noopener">finance.eastmoney.com/news/1355,202612123954200670</a></li><li><a href="https://finance.eastmoney.com/news/1355,202612123954207959.html" target="_blank" rel="noopener">finance.eastmoney.com/news/1355,202612123954207959</a></li><li><a href="https://finance.eastmoney.com/news/1355,202612123954178678.html" target="_blank" rel="noopener">finance.eastmoney.com/news/1355,202612123954178678</a></li><li><a href="https://news.10jqka.com.cn/20261212/c682819070.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261212/c682819070.shtml</a></li><li><a href="https://news.10jqka.com.cn/20261212/c682818905.shtml" target="_blank" rel="noopener">news.10jqka.com.cn/20261212/c682818905.shtml</a></li></ul></div><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvtym2989285.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">10:03</span>
+        <span class="c">
+          <span class="title">国家医保局：集采规则将不断优化，畸高价出局、畸低价不带量</span>
+          
+          <span class="meta">创新药 · <span class="neutral">中性</span> · 东方财富</span>
+        </span>
+      </summary>
+      <div class="detail"><p>国家医保局：集采规则将不断优化，畸高价出局、畸低价不带量</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>医保信号·中性(±15分·医保/集采放量利好但降价承压,标中性)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“集采”</li></ul></div><p class="dim">医保·中性(15·医保/集采放量利好但降价承压,标中性)</p><p><a class="src" href="https://finance.eastmoney.com/news/1352,202612123954165859.html" target="_blank" rel="noopener">原文 · 东方财富</a></p></div>
+    </details><details class="item quiet" data-sector="光模块" data-tier="quiet">
+      <summary>
+        <span class="t num">09:50</span>
+        <span class="c">
+          <span class="title">市场消息：旨在避免美国政府于周六停摆的法案在参议院获得足够票数通过；投票仍在继续。</span>
+          
+          <span class="meta">光模块 · <span class="neutral">中性</span> · 金十数据 · 2 家报道</span>
+        </span>
+      </summary>
+      <div class="detail"><p>市场消息：旨在避免美国政府于周六停摆的法案在参议院获得足够票数通过；投票仍在继续。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%（如停摆持续时间较长，可能对相关企业产生间接影响）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>无产业关联</li><li>政治新闻</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“市场消息：旨在避免美国政府于周六停摆的法案在参议院获得足够票数通过”</li></ul></div><p class="dim">无产业关联；政治新闻</p><div class="dsec"><span class="dl">来源聚合（2 家）</span><span class="ev-src"><span class="ev-src-badge">新浪财经</span><span class="ev-src-badge">金十数据</span></span></div><div class="dsec"><span class="dl">相关报道（1 篇）</span><ul class="dlist related"><li><a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvtyv5936013.d.html" target="_blank" rel="noopener">finance.sina.cn/7x24/2026-12-12/detail-inkcvtyv593</a></li></ul></div></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">09:30</span>
+        <span class="c">
+          <span class="title">2027年新增107种药品可由医保报销</span>
+          
+          <span class="meta">创新药 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>记者从今天召开的2026年全国医疗保障工作会议上获悉，国家医保局完成2026年国家医保药品目录调整，新增107个品种，调出34个品种，新版基本医保药品目录内药品达3331个。2026版商保创新药目录品种增至28个，2个原商保创新药目录品种转入基本医保，实现“双目录”有效衔接。（央视新闻）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvtyv5922473.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">09:15</span>
+        <span class="c">
+          <span class="title">拉美六国黄热病疫情致53人死亡 泛美卫生组织发布警报</span>
+          
+          <span class="meta">创新药 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>当地时间12月11日，泛美卫生组织就黄热病疫情向美洲国家发出警告，呼吁各国加强疫情监测和疫苗接种，防止疫情进一步扩散。根据该组织最新发布的流行病学报告，2026年1月至第47个流行病学周，玻利维亚、巴西、哥伦比亚、厄瓜多尔、秘鲁和委内瑞拉六国累计报告111例黄热病确诊病例，其中53人死亡。哥伦比亚疫情最为严重，累计报告60例确诊病例，其中28人死亡。（央视新闻）</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvtyq5455245.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">08:44</span>
+        <span class="c">
+          <span class="title">中国工程院院士倪光南：端侧推理和物理AI智能体应用将是RISC-V在AI领域的新增长点</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 财联社</span>
+        </span>
+      </summary>
+      <div class="detail"><p>中国工程院院士倪光南：端侧推理和物理AI智能体应用将是RISC-V在AI领域的新增长点</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>50%（具体范围未知）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>许可要求</li></ul></div><p class="dim">许可要求</p><p><a class="src" href="https://www.cls.cn/detail/2560378" target="_blank" rel="noopener">原文 · 财联社</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <summary>
+        <span class="t num">08:20</span>
+        <span class="c">
+          <span class="title">全球最大黄金ETF--SPDR Gold Trust持仓较上日减少0.569吨，当前持仓量为1033.864吨。</span>
+          
+          <span class="meta">黄金 · <span class="bear">利空</span> · 金十数据</span>
+        </span>
+      </summary>
+      <div class="detail"><p>全球最大黄金ETF--SPDR Gold Trust持仓较上日减少0.569吨，当前持仓量为1033.864吨。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>持仓减少</li><li>ETF行情</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“持仓较上日减少0.569吨”</li></ul></div><p class="dim">持仓减少；ETF行情</p></div>
+    </details><details class="item high" data-sector="半导体" data-tier="high">
+      <summary>
+        <span class="t num">08:07</span>
+        <span class="c">
+          <span class="title">AI需求外溢引发新一轮芯片元器件涨价</span>
+          <span class="summary">近日，多家半导体公司对客户发出新一轮的涨价函件。据记者统计，10月以来，国内外发布涨价函件的芯片、元件器件公司达到10余家，部分公司是今年以来第三轮、第四轮涨价</span>
+          <span class="meta">半导体 · <span class="bull">利好</span> · 同花顺快讯</span>
+        </span>
+      </summary>
+      <div class="detail"><p>AI需求外溢引发新一轮芯片元器件涨价</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>高</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>新增长点</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“端侧推理和物理AI智能体应用将是RISC-V在AI领域的新增长点。”</li></ul></div><p class="dim">新增长点</p><p><a class="src" href="https://news.10jqka.com.cn/20261212/c682817552.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details></div><div class="scol"><details class="item normal" data-sector="半导体" data-tier="normal">
+      <summary>
+        <span class="t num">08:05</span>
+        <span class="c">
+          <span class="title">【吉隆坡强调“主权独立”，与中国合作不受干涉，马来西亚总理给美对华芯片管制“划红线”】马来西亚总理安瓦尔12月10日</span>
+          <span class="summary">对美国企图进一步收紧对华芯片和算力出口管制明确表态：马来西亚是一个独立国家，与中国公司展开合作合情合理。马来西亚《南洋商报》称，安瓦尔此言是在就美国新出口管制措施“划红线”，强调马来西亚绝不接受美国试图限制在马投资企业与中国进行商业往来或出口晶片。（环球时报）</span>
+          <span class="meta">半导体 · <span class="bear">利空</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>【吉隆坡强调“主权独立”，与中国合作不受干涉，马来西亚总理给美对华芯片管制“划红线”】马来西亚总理安瓦尔12月10日对美国企图进一步收紧对华芯片和算力出口管制明确表态：马来西亚是一个独立国家，与中国公司展开合作合情合理。马来西亚《南洋商报》称，安瓦尔此言是在就美国新出口管制措施“划红线”，强调马来西亚绝不接受美国试图限制在马投资企业与中国进行商业往来或出口晶片。（环球时报）</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>中</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>观点利空</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“中信证券表示，对美股科技股持谨慎的观点。”</li></ul></div><p class="dim">观点利空</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvpss5545006.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">07:03</span>
+        <span class="c">
+          <span class="title">受FDA完整回复函影响，Vanda制药盘后股价下跌10%。</span>
+          
+          <span class="meta">创新药 · <span class="bear">利空</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>受FDA完整回复函影响，Vanda制药盘后股价下跌10%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>60%（关键词引擎自动研判，未经验证）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情信号·利空(-36分·板块行情走弱)</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“下跌”</li></ul></div><p class="dim">行情·利空(36·板块行情走弱)；体裁判定「汇总/栏目/行情复述」,档位封顶「低」</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvpsv4527782.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">06:57</span>
+        <span class="c">
+          <span class="title">Vanda收到FDA关于Quimilza的完整回复函。</span>
+          
+          <span class="meta">创新药 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>Vanda收到FDA关于Quimilza的完整回复函。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvikx4655730.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">06:41</span>
+        <span class="c">
+          <span class="title">美国食品药品监督管理局（FDA）批准Kindosys作为首个治疗原发性丙酮酸脱氢酶复合物缺乏症的药物。</span>
+          
+          <span class="meta">创新药 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>美国食品药品监督管理局（FDA）批准Kindosys作为首个治疗原发性丙酮酸脱氢酶复合物缺乏症的药物。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvikx4650617.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <summary>
+        <span class="t num">06:01</span>
+        <span class="c">
+          <span class="title">国际金价周五反弹1.3%，本周累计跌幅收窄至约1.7%</span>
+          
+          <span class="meta">黄金 · <span class="bear">利空</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>周五（12月11日）纽约尾盘，现货黄金涨1.31%，报3731.87美元/盎司，本周累计下跌1.68%。COMEX黄金期货累跌0.84%，报3751.70美元/盎司。现货白银涨1.57%，报43.8317美元/盎司，本周累跌5.25%。COMEX白银期货累跌4.81%，报43.905美元/盎司。COMEX铜期货累跌2.95%，报5.4885美元/磅。现货铂金累跌4.96%，报1310.22美元/盎司；现货钯金累跌5.51%，报915.93美元/盎司。在美股时段交易的费城金银指数收累跌4.71%，报315.15点。在全球市场全天交易的纽约证交所ARCA金矿开采商指数累跌4.07%，报2263.64点。在美股时段交易的原材料指数累跌5.92%，金属与矿业指数收累跌4.98%。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bear">利空</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>80%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>行情下跌</li><li>ETF跌幅</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“现货黄金涨1.31%，报3731.87美元/盎司”</li></ul></div><p class="dim">行情下跌；ETF跌幅</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvikr3101063.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">05:31</span>
+        <span class="c">
+          <span class="title">据内部人士透露，英伟达正向新入职员工提供额外股票。</span>
+          
+          <span class="meta">半导体 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>据内部人士透露，英伟达正向新入职员工提供额外股票。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>50%（影响未知）</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>内部激励</li></ul></div><p class="dim">内部激励</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvikz6040038.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="黄金" data-tier="quiet">
+      <summary>
+        <span class="t num">05:11</span>
+        <span class="c">
+          <span class="title">巴里克黄金（Barrick Gold）新增巴克莱、BMO资本市场、CIBC资本市场、摩根士丹利和丰业银行为其IPO承销商。</span>
+          
+          <span class="meta">黄金 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>巴里克黄金（Barrick Gold）新增巴克莱、BMO资本市场、CIBC资本市场、摩根士丹利和丰业银行为其IPO承销商。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>中</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>50%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>公司事件</li><li>中性影响</li></ul></div><p class="dim">公司事件；中性影响</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvikr3071215.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="创新药" data-tier="quiet">
+      <summary>
+        <span class="t num">03:54</span>
+        <span class="c">
+          <span class="title">美国食品药品监督管理局（FDA）批准Foundayo（orforglipron）用于治疗2型糖尿病。</span>
+          
+          <span class="meta">创新药 · <span class="neutral">中性</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>美国食品药品监督管理局（FDA）批准Foundayo（orforglipron）用于治疗2型糖尿病。</p><div class="dgrid"><div><span class="dl">方向</span><b class="neutral">中性</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>低</b></div><div><span class="dl">窗口</span><b>中期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>40%（关键词引擎自动研判，未经验证）</p><p class="dim">未命中明显信号,中性</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvcaw5699380.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">03:03</span>
+        <span class="c">
+          <span class="title">美国联邦公报：美国对某些关键量子和半导体商品、软件和技术实施许可要求，这些商品、软件和技术对美国国家安全至关重要。</span>
+          
+          <span class="meta">半导体 · <span class="bull">利好</span> · 新浪财经</span>
+        </span>
+      </summary>
+      <div class="detail"><p>美国联邦公报：美国对某些关键量子和半导体商品、软件和技术实施许可要求，这些商品、软件和技术对美国国家安全至关重要。</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>指数上涨</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“费城半导体指数日内涨幅扩大至4%。”</li></ul></div><p class="dim">指数上涨</p><p><a class="src" href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvccc6112930.d.html" target="_blank" rel="noopener">原文 · 新浪财经</a></p></div>
+    </details><details class="item quiet" data-sector="半导体" data-tier="quiet">
+      <summary>
+        <span class="t num">00:30</span>
+        <span class="c">
+          <span class="title">费城半导体指数日内涨幅扩大至4%。</span>
+          
+          <span class="meta">半导体 · <span class="bull">利好</span> · 同花顺快讯</span>
+        </span>
+      </summary>
+      <div class="detail"><p>费城半导体指数日内涨幅扩大至4%。英伟达股价上涨1.2%，博通股价上涨6.75%，超威半导体股价上涨3.69%，阿斯麦股价上涨4.78%，英特尔股价上涨2.74</p><div class="dgrid"><div><span class="dl">方向</span><b class="bull">利好</b></div><div><span class="dl">冲击</span><b>低</b></div><div><span class="dl">确定性</span><b>高</b></div><div><span class="dl">窗口</span><b>短期</b></div></div><p><span class="dl">关联标的</span>—</p><p class="dim"><span class="dl">置信度</span>90%</p><div class="dsec"><span class="dl">研判依据</span><ul class="dlist"><li>涨价利好</li></ul></div><div class="dsec"><span class="dl">证据（AI 提取，请以原文为准）</span><ul class="dlist"><li>“新一轮的半导体价格上涨，显示出AI发展及投资并没有退坡迹象”</li></ul></div><p class="dim">涨价利好</p><p><a class="src" href="https://news.10jqka.com.cn/20261212/c682815093.shtml" target="_blank" rel="noopener">原文 · 同花顺快讯</a></p></div>
+    </details></div></div>
+    </div>
+      <div class="stream-empty" id="streamEmpty" hidden>今日暂无入选新闻</div>
+      <div class="stream-end">共 <b class="num">30</b> 条 · 点击标题展开全文、研判依据与相关报道。</div>
+    </div>
+  </section>
+  <section id="data" class="viz">
+    <div class="ph"><h2>数据</h2><span class="note">走势 · 冲击热力图</span></div>
+    <div class="viz-card">
+        <div class="vtitle">板块 ETF 走势对比 <span>首日 = 100</span></div>
+        <div class="legend"><span class="lg"><i style="background:#222222"></i>创新药<b class="bear num">95.3</b></span><span class="lg"><i style="background:#555555"></i>黄金<b class="bear num">84.2</b></span><span class="lg"><i style="background:#999999"></i>半导体<b class="bear num">83.0</b></span><span class="lg"><i style="background:#c9c9c9"></i>光模块<b class="bear num">60.9</b></span></div>
+        <div class="chart-plot" id="trendPlot">
+          <div class="only-wide"><svg class="tchart" data-w="1100" data-pr="132" viewBox="0 0 1100 240" role="img" aria-label="板块 ETF 走势对比">
+          <rect x="0" y="0" width="1100" height="240" fill="transparent"/>
+          <line x1="8" y1="64.5" x2="968" y2="64.5" class="base"/>
+          <text x="8" y="60.5" class="axis">100</text>
+          <path d="M8.0,64.5L24.3,66.1L40.5,53.7L56.8,55.6L73.1,47.3L89.4,43.8L105.6,44.5L121.9,47.3L138.2,57.5L154.4,80.1L170.7,77.2L187.0,80.7L203.3,96.3L219.5,99.8L235.8,113.2L252.1,108.4L268.3,118.9L284.6,129.7L300.9,131.0L317.2,131.0L333.4,128.8L349.7,125.9L366.0,140.9L382.2,134.2L398.5,144.1L414.8,151.4L431.1,139.6L447.3,158.4L463.6,173.3L479.9,172.1L496.1,185.8L512.4,168.9L528.7,172.1L544.9,185.1L561.2,181.0L577.5,175.2L593.8,160.6L610.0,166.3L626.3,178.4L642.6,194.7L658.8,198.8L675.1,195.0L691.4,196.3L707.7,204.5L723.9,195.9L740.2,194.0L756.5,201.0L772.7,197.8L789.0,178.7L805.3,161.6L821.6,168.3L837.8,163.5L854.1,165.7L870.4,178.4L886.6,189.6L902.9,184.2L919.2,188.6L935.5,186.4L951.7,190.8L968.0,190.8" class="tl" style="stroke:#c9c9c9"/><path d="M8.0,64.5L24.3,58.1L40.5,43.7L56.8,46.7L73.1,35.1L89.4,33.6L105.6,30.5L121.9,32.4L138.2,41.2L154.4,57.5L170.7,54.7L187.0,65.4L203.3,80.1L219.5,82.0L235.8,89.9L252.1,90.5L268.3,100.3L284.6,105.2L300.9,107.1L317.2,113.2L333.4,111.4L349.7,110.4L366.0,117.8L382.2,109.5L398.5,119.9L414.8,132.5L431.1,122.1L447.3,135.2L463.6,148.1L479.9,143.2L496.1,155.1L512.4,131.9L528.7,125.1L544.9,133.1L561.2,132.8L577.5,130.3L593.8,121.1L610.0,118.1L626.3,123.6L642.6,139.2L658.8,136.4L675.1,130.6L691.4,127.9L707.7,138.6L723.9,138.9L740.2,135.8L756.5,151.2L772.7,155.1L789.0,131.9L805.3,106.1L821.6,107.4L837.8,101.8L854.1,107.1L870.4,111.6L886.6,120.8L902.9,112.6L919.2,112.6L935.5,108.9L951.7,119.3L968.0,119.3" class="tl" style="stroke:#999999"/><path d="M8.0,64.5L24.3,66.2L40.5,63.4L56.8,65.2L73.1,59.6L89.4,62.5L105.6,65.1L121.9,63.7L138.2,67.7L154.4,75.7L170.7,77.5L187.0,73.3L203.3,79.1L219.5,73.9L235.8,75.1L252.1,74.6L268.3,78.1L284.6,79.2L300.9,76.2L317.2,76.2L333.4,79.7L349.7,81.4L366.0,83.3L382.2,89.1L398.5,89.6L414.8,90.3L431.1,88.1L447.3,88.2L463.6,92.2L479.9,98.5L496.1,96.8L512.4,88.0L528.7,81.1L544.9,87.2L561.2,82.7L577.5,81.9L593.8,85.8L610.0,93.3L626.3,98.1L642.6,101.8L658.8,100.1L675.1,107.1L691.4,110.5L707.7,122.5L723.9,118.4L740.2,118.6L756.5,126.6L772.7,123.0L789.0,116.8L805.3,116.7L821.6,117.9L837.8,120.1L854.1,114.6L870.4,117.2L886.6,108.7L902.9,106.6L919.2,109.0L935.5,107.0L951.7,115.6L968.0,115.6" class="tl" style="stroke:#555555"/><path d="M8.0,64.5L24.3,67.6L40.5,66.6L56.8,64.5L73.1,61.9L89.4,49.4L105.6,49.9L121.9,49.4L138.2,60.3L154.4,61.4L170.7,59.3L187.0,47.9L203.3,60.3L219.5,58.8L235.8,64.5L252.1,68.7L268.3,72.3L284.6,72.8L300.9,78.5L317.2,74.4L333.4,70.2L349.7,70.2L366.0,80.1L382.2,72.3L398.5,71.8L414.8,83.2L431.1,79.6L447.3,82.7L463.6,81.7L479.9,78.0L496.1,80.6L512.4,63.5L528.7,56.7L544.9,62.4L561.2,64.5L577.5,64.5L593.8,67.6L610.0,67.6L626.3,73.8L642.6,79.1L658.8,82.7L675.1,85.8L691.4,86.3L707.7,95.7L723.9,86.3L740.2,90.5L756.5,93.1L772.7,95.2L789.0,78.5L805.3,74.9L821.6,79.1L837.8,80.6L854.1,79.1L870.4,82.2L886.6,80.6L902.9,75.4L919.2,79.6L935.5,77.0L951.7,79.6L968.0,79.6" class="tl" style="stroke:#222222"/>
+          
+            <line x1="972" y1="79.56733333333332" x2="978" y2="79.56733333333332" class="lead-line" style="stroke:#222222"/>
+            <text x="981" y="83.06733333333332" class="endlab"><tspan class="en" style="fill:#222222">创新药</tspan><tspan class="bear" dx="4">95.3</tspan></text>
+            <line x1="972" y1="115.58666666666666" x2="978" y2="115.58666666666666" class="lead-line" style="stroke:#555555"/>
+            <text x="981" y="119.08666666666666" class="endlab"><tspan class="en" style="fill:#555555">黄金</tspan><tspan class="bear" dx="4">84.2</tspan></text>
+            <line x1="972" y1="119.30500000000002" x2="978" y2="129.58666666666664" class="lead-line" style="stroke:#999999"/>
+            <text x="981" y="133.08666666666664" class="endlab"><tspan class="en" style="fill:#999999">半导体</tspan><tspan class="bear" dx="4">83.0</tspan></text>
+            <line x1="972" y1="190.82633333333334" x2="978" y2="190.82633333333334" class="lead-line" style="stroke:#c9c9c9"/>
+            <text x="981" y="194.32633333333334" class="endlab"><tspan class="en" style="fill:#c9c9c9">光模块</tspan><tspan class="bear" dx="4">60.9</tspan></text>
+          <text x="8" y="232" class="axis">09-14</text>
+          <text x="488" y="232" class="axis" text-anchor="middle">11-03</text>
+          <text x="968" y="232" class="axis" text-anchor="end">12-12</text>
+        </svg></div>
+          <div class="only-narrow"><svg class="tchart" data-w="360" data-pr="14" viewBox="0 0 360 240" role="img" aria-label="板块 ETF 走势对比">
+          <rect x="0" y="0" width="360" height="240" fill="transparent"/>
+          <line x1="8" y1="64.5" x2="346" y2="64.5" class="base"/>
+          <text x="8" y="60.5" class="axis">100</text>
+          <path d="M8.0,64.5L13.7,66.1L19.5,53.7L25.2,55.6L30.9,47.3L36.6,43.8L42.4,44.5L48.1,47.3L53.8,57.5L59.6,80.1L65.3,77.2L71.0,80.7L76.7,96.3L82.5,99.8L88.2,113.2L93.9,108.4L99.7,118.9L105.4,129.7L111.1,131.0L116.8,131.0L122.6,128.8L128.3,125.9L134.0,140.9L139.8,134.2L145.5,144.1L151.2,151.4L156.9,139.6L162.7,158.4L168.4,173.3L174.1,172.1L179.9,185.8L185.6,168.9L191.3,172.1L197.1,185.1L202.8,181.0L208.5,175.2L214.2,160.6L220.0,166.3L225.7,178.4L231.4,194.7L237.2,198.8L242.9,195.0L248.6,196.3L254.3,204.5L260.1,195.9L265.8,194.0L271.5,201.0L277.3,197.8L283.0,178.7L288.7,161.6L294.4,168.3L300.2,163.5L305.9,165.7L311.6,178.4L317.4,189.6L323.1,184.2L328.8,188.6L334.5,186.4L340.3,190.8L346.0,190.8" class="tl" style="stroke:#c9c9c9"/><path d="M8.0,64.5L13.7,58.1L19.5,43.7L25.2,46.7L30.9,35.1L36.6,33.6L42.4,30.5L48.1,32.4L53.8,41.2L59.6,57.5L65.3,54.7L71.0,65.4L76.7,80.1L82.5,82.0L88.2,89.9L93.9,90.5L99.7,100.3L105.4,105.2L111.1,107.1L116.8,113.2L122.6,111.4L128.3,110.4L134.0,117.8L139.8,109.5L145.5,119.9L151.2,132.5L156.9,122.1L162.7,135.2L168.4,148.1L174.1,143.2L179.9,155.1L185.6,131.9L191.3,125.1L197.1,133.1L202.8,132.8L208.5,130.3L214.2,121.1L220.0,118.1L225.7,123.6L231.4,139.2L237.2,136.4L242.9,130.6L248.6,127.9L254.3,138.6L260.1,138.9L265.8,135.8L271.5,151.2L277.3,155.1L283.0,131.9L288.7,106.1L294.4,107.4L300.2,101.8L305.9,107.1L311.6,111.6L317.4,120.8L323.1,112.6L328.8,112.6L334.5,108.9L340.3,119.3L346.0,119.3" class="tl" style="stroke:#999999"/><path d="M8.0,64.5L13.7,66.2L19.5,63.4L25.2,65.2L30.9,59.6L36.6,62.5L42.4,65.1L48.1,63.7L53.8,67.7L59.6,75.7L65.3,77.5L71.0,73.3L76.7,79.1L82.5,73.9L88.2,75.1L93.9,74.6L99.7,78.1L105.4,79.2L111.1,76.2L116.8,76.2L122.6,79.7L128.3,81.4L134.0,83.3L139.8,89.1L145.5,89.6L151.2,90.3L156.9,88.1L162.7,88.2L168.4,92.2L174.1,98.5L179.9,96.8L185.6,88.0L191.3,81.1L197.1,87.2L202.8,82.7L208.5,81.9L214.2,85.8L220.0,93.3L225.7,98.1L231.4,101.8L237.2,100.1L242.9,107.1L248.6,110.5L254.3,122.5L260.1,118.4L265.8,118.6L271.5,126.6L277.3,123.0L283.0,116.8L288.7,116.7L294.4,117.9L300.2,120.1L305.9,114.6L311.6,117.2L317.4,108.7L323.1,106.6L328.8,109.0L334.5,107.0L340.3,115.6L346.0,115.6" class="tl" style="stroke:#555555"/><path d="M8.0,64.5L13.7,67.6L19.5,66.6L25.2,64.5L30.9,61.9L36.6,49.4L42.4,49.9L48.1,49.4L53.8,60.3L59.6,61.4L65.3,59.3L71.0,47.9L76.7,60.3L82.5,58.8L88.2,64.5L93.9,68.7L99.7,72.3L105.4,72.8L111.1,78.5L116.8,74.4L122.6,70.2L128.3,70.2L134.0,80.1L139.8,72.3L145.5,71.8L151.2,83.2L156.9,79.6L162.7,82.7L168.4,81.7L174.1,78.0L179.9,80.6L185.6,63.5L191.3,56.7L197.1,62.4L202.8,64.5L208.5,64.5L214.2,67.6L220.0,67.6L225.7,73.8L231.4,79.1L237.2,82.7L242.9,85.8L248.6,86.3L254.3,95.7L260.1,86.3L265.8,90.5L271.5,93.1L277.3,95.2L283.0,78.5L288.7,74.9L294.4,79.1L300.2,80.6L305.9,79.1L311.6,82.2L317.4,80.6L323.1,75.4L328.8,79.6L334.5,77.0L340.3,79.6L346.0,79.6" class="tl" style="stroke:#222222"/>
+          
+          <text x="8" y="232" class="axis">09-14</text>
+          <text x="177" y="232" class="axis" text-anchor="middle">11-03</text>
+          <text x="346" y="232" class="axis" text-anchor="end">12-12</text>
+        </svg></div>
+          <div class="tip" id="trendTip" hidden></div>
+        </div>
+        <div class="hint">在图上移动或轻点，查看任意一日各板块指数；数值以首日 = 100 为基准。</div>
+      </div>
+    <div class="viz-card">
+      <div class="vtitle">冲击热力图 <span>板块 × 影响等级</span></div>
+      <table class="heat">
+    <thead><tr><th></th><th>低</th><th>中</th><th>高</th><th>极高</th></tr></thead>
+    <tbody><tr><th>半导体</th><td style="background:rgba(222,4,34,0.65);color:#fff">11</td><td style="background:rgba(222,4,34,0.31);color:var(--ink)">5</td><td style="background:rgba(222,4,34,0.09);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>光模块</th><td style="background:rgba(222,4,34,0.09);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>创新药</th><td style="background:rgba(222,4,34,0.42);color:#fff">7</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr><tr><th>黄金</th><td style="background:rgba(222,4,34,0.26);color:var(--ink)">4</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td><td style="background:rgba(222,4,34,0.09);color:var(--ink)">1</td><td style="background:rgba(222,4,34,0.03);color:var(--ink)"></td></tr></tbody>
+  </table>
+    </div>
+  </section>
+  <section id="matrix" class="matrix">
+    <div class="ph"><h2>板块矩阵</h2><span class="note">方向与冲击取自新闻研判，ETF 均值为当日收盘</span></div>
+    <div class="dir-legend"><b>今日复盘</b>=板块方向以当日 ETF 实际涨跌校准（回答「今天为什么涨跌」）；<b>次日倾向</b>=只由新闻内容研判，未经行情校准。</div>
+    <div class="matrix-scroll">
+      <table>
+        <thead><tr><th>板块</th><th>冲击</th><th>今日复盘</th><th>次日倾向</th><th>新闻</th><th>传导逻辑</th><th>关联标的</th></tr></thead>
+        <tbody><tr><td class="mx-name">半导体</td><td class="shock-strong">强</td><td class="dir-bear">利空</td><td class="dir-bull">利好</td><td class="num">17</td><td class="logic">半导体板块17条新闻，方向以利空为主。关注：近日，多家半导体公司对客户发出新一轮的涨价函件。据记者统计，10月以来，国内</td><td class="num tickers">中芯国际、北方华创、中微公司</td></tr>
+<tr><td class="mx-name">黄金</td><td class="shock-strong">强</td><td class="dir-bear">利空</td><td class="dir-bear">利空</td><td class="num">5</td><td class="logic">黄金板块5条新闻，方向以利空为主。关注：美联储今年才第二次加息，交易员就开始讨论“加过头”，而利率曲线的倒挂，是否意味着</td><td class="num tickers">紫金矿业、山东黄金、中金黄金</td></tr>
+<tr><td class="mx-name">创新药</td><td class="shock-weak">弱</td><td class="dir-flat">中性</td><td class="dir-flat">中性</td><td class="num">7</td><td class="logic">创新药板块7条新闻，方向以中性为主。关注：【2027年新增107种药品可由医保报销】记者从今天召开的2026年全国医疗保</td><td class="num tickers">百济神州、药明康德、恒瑞医药</td></tr>
+<tr><td class="mx-name">光模块</td><td class="shock-weak">弱</td><td class="dir-flat">中性</td><td class="dir-flat">中性</td><td class="num">1</td><td class="logic">光模块板块1条新闻，方向以中性为主。关注：市场消息：旨在避免美国政府于周六停摆的法案在参议院获得足够票数通过；投票仍在继</td><td class="num tickers">中际旭创、新易盛、天孚通信</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    基于多源财经 API 自动抓取 · Claude API 智能分析 + 中文翻译 · 每天更新（含周末）<br>
+    监控范围：半导体 / 光模块 / 创新药 / 黄金 &nbsp;|&nbsp; 包含韩国及美股半导体市场<br>
+    <strong>免责声明：</strong>基于公开信息自动整理，不构成投资建议。股市有风险，投资需谨慎。
+  </footer>
+</main>
+
+<script type="application/json" id="trend-data">{"dates":["2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-28","2026-09-29","2026-09-30","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12"],"series":[{"label":"创新药","color":"#222222","data":[100,99.04,99.36,100,100.8,104.66,104.5,104.66,101.29,100.96,101.61,105.14,101.29,101.77,100,98.71,97.59,97.43,95.66,96.95,98.23,98.23,95.18,97.59,97.75,94.21,95.34,94.37,94.69,95.82,95.02,100.32,102.41,100.64,100,100,99.04,99.04,97.11,95.5,94.37,93.41,93.25,90.35,93.25,91.96,91.16,90.51,95.66,96.78,95.5,95.02,95.5,94.53,95.02,96.62,95.34,96.14,95.34,95.34]},{"label":"黄金","color":"#555555","data":[100,99.48,100.34,99.79,101.51,100.62,99.82,100.25,99.02,96.54,95.99,97.27,95.48,97.09,96.73,96.89,95.79,95.46,96.38,96.37,95.29,94.78,94.2,92.38,92.23,92.02,92.69,92.66,91.44,89.48,90.02,92.72,94.87,92.99,94.37,94.63,93.4,91.1,89.62,88.47,88.98,86.84,85.77,82.05,83.34,83.28,80.78,81.92,83.84,83.85,83.5,82.79,84.5,83.7,86.34,86.99,86.25,86.86,84.2,84.2]},{"label":"半导体","color":"#999999","data":[100,101.99,106.44,105.49,109.09,109.56,110.51,109.94,107.2,102.18,103.03,99.72,95.17,94.6,92.14,91.95,88.92,87.41,86.84,84.94,85.51,85.8,83.52,86.08,82.86,78.98,82.2,78.12,74.15,75.66,71.97,79.17,81.25,78.79,78.88,79.64,82.48,83.43,81.72,76.89,77.75,79.55,80.4,77.08,76.99,77.94,73.2,71.97,79.17,87.12,86.74,88.45,86.84,85.42,82.58,85.13,85.13,86.27,83.05,83.05]},{"label":"光模块","color":"#c9c9c9","data":[100,99.51,103.35,102.76,105.31,106.4,106.2,105.31,102.17,95.18,96.06,94.98,90.16,89.07,84.94,86.42,83.17,79.82,79.43,79.43,80.12,81,76.38,78.44,75.39,73.13,76.77,70.96,66.34,66.73,62.5,67.72,66.73,62.7,63.98,65.75,70.28,68.5,64.76,59.74,58.46,59.65,59.25,56.69,59.35,59.94,57.78,58.76,64.67,69.98,67.91,69.39,68.7,64.76,61.32,62.99,61.61,62.3,60.93,60.93]}]}</script>
+<script>
+const REFRESH_URL = "https://1384887796-0ww1bkypy1.ap-guangzhou.tencentscf.com";
+// 勿在此写死密钥: 该值会被内联进公开页面,等同于直接发布
+const REFRESH_SECRET = "8d12ca84cba6f339f17425e8";
+const BASE = window.BASE || '';
+const PAGE_GENERATED_AT = "2026-12-12T12:07:15.206Z";
+const PHASE_CN = { fetch: '抓取新闻', analyze: 'AI 分析', 'analyze-kw': '关键词引擎', chart: '图表数据', write: '写入文件', commit: '提交 git', push: '推送 git', cloud: '云端构建', done: '完成', skipped: '空报告,跳过推送', error: '失败' };
+let refreshStartedAt = 0;
+let refreshTimer = null;
+let lastPhase = 'fetch';
+function isLocalHost() { return ['localhost', '127.0.0.1', '::1', '0.0.0.0'].includes(location.hostname); }
+function refreshAvailable() { return !!(REFRESH_URL || isLocalHost()); }
+const isCloud = !!(REFRESH_URL && !isLocalHost());
+function updateBtnPhase(phase) {
+  const btn = document.querySelector('.refresh-btn');
+  if (!btn) return;
+  const label = PHASE_CN[phase] || (phase ? String(phase) : '构建中');
+  btn.textContent = label + (refreshStartedAt ? ' ' + Math.round((Date.now() - refreshStartedAt) / 1000) + 's' : '');
+}
+function startBtnTimer() {
+  stopBtnTimer();
+  refreshTimer = setInterval(() => { if (document.querySelector('.refresh-btn')?.disabled) updateBtnPhase(lastPhase); }, 1000);
+}
+function stopBtnTimer() { if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; } }
+async function triggerRefresh() {
+  const btn = document.querySelector('.refresh-btn');
+  if (!refreshAvailable()) { showToast('刷新服务不可用', 'err'); return; }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = '提交中…';
+  refreshStartedAt = Date.now();
+  if (isCloud) {
+    const runId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    try {
+      const r = await fetch(REFRESH_URL + '/refresh', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(REFRESH_SECRET ? { 'X-Refresh-Secret': REFRESH_SECRET } : {}) },
+        body: JSON.stringify({ runId }),
+      });
+      const d = await r.json();
+      if (r.status === 202 && d.status === 'accepted') {
+        showToast('已在云端触发构建,完成后自动刷新', 'ok');
+        lastPhase = 'cloud';
+        updateBtnPhase(lastPhase);
+        startBtnTimer();
+        pollStatus(runId);
+      } else {
+        showToast(d.message || d.error || '请求失败', 'err');
+        resetBtn();
+      }
+    } catch (e) {
+      showToast('云端刷新服务异常,请稍后再试', 'err');
+      resetBtn();
+    }
+    return;
+  }
+  if (!isLocalHost()) {
+    showToast('刷新按钮仅在本机预览 (http://127.0.0.1:3456) 可用', 'err');
+    return;
+  }
+  try {
+    const r = await fetch('/refresh', { method: 'POST' });
+    const d = await r.json();
+    if (r.status === 202) {
+      showToast(d.status === 'already_running' ? '构建已在进行,完成后自动刷新' : '已开始重建,完成后自动刷新', 'ok');
+      lastPhase = d.phase || 'fetch';
+      updateBtnPhase(lastPhase);
+      startBtnTimer();
+      pollStatus();
+    } else {
+      showToast(d.message || '请求失败', 'err');
+      resetBtn();
+    }
+  } catch (e) {
+    showToast('刷新服务未启动,请本地运行 refresh-server.mjs', 'err');
+    resetBtn();
+  }
+}
+function showToast(msg, type) {
+  const t = document.createElement('div');
+  t.className = 'refresh-toast toast-' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 4000);
+}
+function resetBtn() {
+  stopBtnTimer();
+  const btn = document.querySelector('.refresh-btn');
+  if (!btn) return;
+  btn.disabled = false;
+  btn.textContent = '刷新日报';
+}
+async function pollStatus(myRunId) {
+  let previewNotified = false;
+  if (isCloud) {
+    const MAX = 90;
+    let netErrors = 0;
+    for (let i = 0; i < MAX; i++) {
+      await new Promise(r => setTimeout(r, 8000));
+      try {
+        const r = await fetch(BASE + '/history/build-state.json?_t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        netErrors = 0;
+        updateBtnPhase('cloud');
+        if (d.state === 'preview' && myRunId && d.runId === myRunId && !previewNotified) {
+          previewNotified = true;
+          showToast('基础版已发布（关键词引擎），AI 研判生成中，完成后自动刷新', 'ok');
+        }
+        if (d.state === 'done' && myRunId && d.runId === myRunId) {
+          stopBtnTimer();
+          showToast('刷新完成!即将自动重载', 'ok');
+          setTimeout(() => location.reload(), 1500);
+          return;
+        }
+      } catch (e) {
+        if (++netErrors >= 5) { stopBtnTimer(); showToast('云端构建暂不可见,请稍后刷新页面', 'err'); resetBtn(); return; }
+      }
+    }
+    stopBtnTimer();
+    showToast('云端构建超时,请查看 GitHub Actions 运行记录', 'err');
+    resetBtn();
+    return;
+  }
+  const MAX = 75;
+  let netErrors = 0;
+  for (let i = 0; i < MAX; i++) {
+    await new Promise(r => setTimeout(r, 8000));
+    try {
+      const r = await fetch('/status', { cache: 'no-store' });
+      const d = await r.json();
+      netErrors = 0;
+      if (d.phase) lastPhase = d.phase;
+      updateBtnPhase(d.phase || lastPhase);
+      if (d.state === 'done') {
+        stopBtnTimer();
+        const pf = d.phase === 'push_failed';
+        const skipped = d.phase === 'skipped';
+        const msg = skipped ? ('已跳过推送 —— ' + (d.error || '当日 0 条新闻'))
+          : pf ? '刷新完成(推送 main 失败,本地已更新),即将重载'
+            : '刷新完成!即将自动重载';
+        showToast(msg, (pf || skipped) ? 'err' : 'ok');
+        setTimeout(() => location.reload(), 1500);
+        return;
+      }
+      if (d.state === 'error') {
+        stopBtnTimer();
+        showToast('刷新失败:' + (d.error || '请查看服务端日志'), 'err');
+        resetBtn();
+        return;
+      }
+    } catch (e) {
+      if (++netErrors >= 3) { stopBtnTimer(); showToast('刷新服务失去响应,请检查是否关闭', 'err'); resetBtn(); return; }
+    }
+  }
+  stopBtnTimer();
+  showToast('构建超时,请查看服务端日志', 'err');
+  resetBtn();
+}
+const AUTO_CHECK_MS = 120000;
+const AUTO_RELOAD_KEY = 'dailyStockAutoReloadAt';
+const isHistoryPage = window.location.pathname.indexOf('/history/') >= 0;
+async function checkForNewBuild() {
+  if (isLocalHost() || isHistoryPage) return;
+  try {
+    const r = await fetch(BASE + '/history/build-state.json?_t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!d.generatedAt || !PAGE_GENERATED_AT) return;
+    if (d.state === 'preview') return;
+    if (d.generatedAt <= PAGE_GENERATED_AT) return;
+    if (d.generatedAt === localStorage.getItem(AUTO_RELOAD_KEY)) return;
+    localStorage.setItem(AUTO_RELOAD_KEY, d.generatedAt);
+    showToast('检测到新日报,即将自动刷新', 'ok');
+    setTimeout(() => location.reload(), 3000);
+  } catch (e) { /* 网络抖动/部署时序,静默跳过 */ }
+}
+function startAutoCheck() {
+  setTimeout(checkForNewBuild, 1500);
+  setInterval(() => {
+    if (document.visibilityState === 'hidden') return;
+    checkForNewBuild();
+  }, AUTO_CHECK_MS);
+}
+startAutoCheck();
+async function loadHistoryDates() {
+  const sel = document.getElementById('historySelect');
+  if (!sel) return;
+  try {
+    const r = await fetch(BASE + '/history/dates.json');
+    const d = await r.json();
+    sel.innerHTML = '<option value="">选择日期</option>';
+    (d.dates || []).forEach(dt => {
+      const opt = document.createElement('option');
+      opt.value = dt;
+      const y = dt.slice(0, 4), m = dt.slice(4, 6), day = dt.slice(6, 8);
+      opt.textContent = y + '-' + m + '-' + day;
+      sel.appendChild(opt);
+    });
+  } catch (e) { console.warn('加载历史日期失败', e); }
+}
+function showHistoryDate() {
+  const sel = document.getElementById('historySelect');
+  const dt = sel.value;
+  if (!dt) return;
+  window.location.href = BASE + '/history/日报_' + dt + '.html';
+}
+function goToday() { window.location.href = BASE + '/'; }
+
+// ── 新闻流筛选:页签与左栏板块名共用一套状态,筛选后按权重重新分栏 ──
+var filterButtons = [].slice.call(document.querySelectorAll('#streamFilter .tab'));
+var filterNames = filterButtons.map(function(b){ return b.dataset.f; });
+var allItems = [].slice.call(document.querySelectorAll('.item'));
+var groupEls = [].slice.call(document.querySelectorAll('.grp'));
+var groupItems = groupEls.map(function(g){ return [].slice.call(g.querySelectorAll('.item')); });
+var countEl = document.getElementById('streamCount');
+var emptyEl = document.getElementById('streamEmpty');
+var totalItems = allItems.length;
+var currentFilter = 'all';
+
+function sectorFromHash() {
+  try { return decodeURIComponent((location.hash || '').replace(/^#/, '')); }
+  catch (e) { return ''; }
+}
+var SECTION_HASHES = ['news', 'stream', 'data', 'matrix'];
+function tierWeight(it) { return { quiet: 88, normal: 120, high: 140, key: 165 }[it.dataset.tier] || 100; }
+function cutColumns(arr, k) {
+  var total = arr.reduce(function(s, x){ return s + tierWeight(x); }, 0);
+  var cols = [], ci = 0, acc = 0;
+  for (var j = 0; j < k; j++) cols.push([]);
+  arr.forEach(function(x){
+    while (ci < k - 1 && acc >= total * (ci + 1) / k) ci++;
+    cols[ci].push(x);
+    acc += tierWeight(x);
+  });
+  return cols;
+}
+function syncGroups() {
+  groupEls.forEach(function(g, gi){
+    var vis = groupItems[gi].filter(function(it){ return !it.hidden; });
+    var cols = [].slice.call(g.querySelectorAll('.scol'));
+    cols.forEach(function(c){ c.textContent = ''; });
+    var buckets = cutColumns(vis, cols.length);
+    buckets.forEach(function(b, i){ b.forEach(function(it){ cols[i].appendChild(it); }); });
+    groupItems[gi].forEach(function(it){ if (it.hidden) cols[cols.length - 1].appendChild(it); });
+    g.hidden = !vis.length;
+    var counter = g.querySelector('[data-gcount]');
+    if (counter) counter.textContent = vis.length;
+  });
+}
+function applyFilter(f, opts) {
+  var active = f === 'key' || f === 'all' || filterNames.indexOf(f) >= 0 ? f : 'all';
+  currentFilter = active;
+  var shown = 0;
+  allItems.forEach(function(it){
+    var show = active === 'all' ? true
+      : active === 'key' ? (it.dataset.tier === 'key' || it.dataset.tier === 'high')
+      : it.dataset.sector === active;
+    it.hidden = !show;
+    if (show) shown++;
+  });
+  syncGroups();
+  if (countEl) {
+    if (active === 'all') countEl.innerHTML = '共 <span class="num">' + totalItems + '</span> 条 · 按发布时间倒序';
+    else countEl.textContent = (active === 'key' ? '高影响' : active) + ' · ' + shown + ' / ' + totalItems + ' 条';
+  }
+  if (emptyEl) {
+    emptyEl.hidden = shown !== 0;
+    emptyEl.textContent = active === 'key' ? '今日没有高影响新闻' : active === 'all' ? '今日暂无入选新闻' : '该板块今日无入选新闻';
+  }
+  filterButtons.forEach(function(b){
+    var on = b.dataset.f === active;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  [].slice.call(document.querySelectorAll('.sc')).forEach(function(b){
+    var on = (b.dataset.sector || '') === active;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  // 板块导航锚点(#news/#stream/#data/#matrix)不是筛选状态,别把它们写掉
+  if (!(active === 'all' && SECTION_HASHES.indexOf(sectorFromHash()) >= 0)) {
+    history.replaceState(null, '', active === 'all'
+      ? location.pathname + location.search
+      : '#' + encodeURIComponent(active));
+  }
+  if (opts && opts.scroll && active !== 'all') {
+    var sec = document.getElementById('stream');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+filterButtons.forEach(function(b){
+  b.addEventListener('click', function(){ applyFilter(b.dataset.f === currentFilter && b.dataset.f !== 'all' ? 'all' : b.dataset.f, {}); });
+});
+[].slice.call(document.querySelectorAll('.sc')).forEach(function(b){
+  b.addEventListener('click', function(){
+    var s = b.dataset.sector || '';
+    applyFilter(s && s !== currentFilter ? s : 'all', { scroll: true });
+  });
+});
+window.addEventListener('hashchange', function(){
+  var h = sectorFromHash();
+  if (SECTION_HASHES.indexOf(h) >= 0) return;
+  applyFilter(h || 'all');
+});
+applyFilter(sectorFromHash() || 'all');
+
+// ── 走势图悬浮:任意一天各板块指数 ──
+(function(){
+  var dataEl = document.getElementById('trend-data');
+  var tip = document.getElementById('trendTip');
+  var plot = document.getElementById('trendPlot');
+  if (!dataEl || !tip || !plot) return;
+  var TD = JSON.parse(dataEl.textContent);
+  var NS = 'http://www.w3.org/2000/svg';
+  var PT = 16, PB = 30, PL = 8, TH = 240;
+  var n = TD.dates.length;
+  var step0 = n > 1 ? 1 : 0;
+  var all = TD.series.reduce(function(a, s){ return a.concat(s.data); }, []).filter(function(v){ return typeof v === 'number' && isFinite(v); });
+  if (!all.length) return;
+  var yMin = Math.floor(Math.min.apply(null, all) / 5) * 5;
+  var yMax = Math.ceil(Math.max.apply(null, all) / 5) * 5;
+  if (yMax === yMin) yMax = yMin + 1;
+
+  function mk(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  [].slice.call(document.querySelectorAll('svg.tchart')).forEach(function(svg){
+    var W = +svg.getAttribute('data-w');
+    var PR = +svg.getAttribute('data-pr');
+    var step = n > 1 ? (W - PL - PR) / (n - 1) : 0;
+    var sx = function(i){ return PL + i * step; };
+    var sy = function(v){ return PT + ((yMax - v) / (yMax - yMin)) * (TH - PT - PB); };
+
+    var g = mk('g', {});
+    g.style.display = 'none';
+    g.style.pointerEvents = 'none';
+    var guide = mk('line', { y1: PT, y2: TH - PB, stroke: '#999', 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+    g.appendChild(guide);
+    var dots = TD.series.map(function(s){
+      var c = mk('circle', { r: 2.8, fill: '#fff', 'stroke-width': 1 });
+      c.style.stroke = s.color;
+      g.appendChild(c);
+      return c;
+    });
+    svg.appendChild(g);
+    var idx = -1;
+
+    function moveTip(clientX, clientY) {
+      var box = plot.getBoundingClientRect();
+      var x = clientX - box.left, y = clientY - box.top;
+      var tw = tip.offsetWidth || 172, th = tip.offsetHeight || 112;
+      var left = x + 16;
+      if (left + tw > box.width - 4) left = x - tw - 16;
+      if (left < 4) left = 4;
+      var top = y - th - 14;
+      if (top < 4) top = y + 20;
+      if (top + th > box.height - 4) top = Math.max(4, box.height - th - 4);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    }
+    function place(clientX, clientY) {
+      var box = svg.getBoundingClientRect();
+      if (!box.width) return;
+      var x = (clientX - box.left) * (W / box.width);
+      var i = step ? Math.round((x - PL) / step) : 0;
+      if (i < 0) i = 0;
+      if (i > n - 1) i = n - 1;
+      if (i !== idx) {
+        idx = i;
+        g.style.display = '';
+        guide.setAttribute('x1', sx(i));
+        guide.setAttribute('x2', sx(i));
+        TD.series.forEach(function(s, k){
+          var v = s.data[i];
+          if (typeof v === 'number' && isFinite(v)) {
+            dots[k].style.display = '';
+            dots[k].setAttribute('cx', sx(i));
+            dots[k].setAttribute('cy', sy(v));
+          } else {
+            dots[k].style.display = 'none';
+          }
+        });
+        tip.innerHTML = '<div class="tip-d">' + TD.dates[i] + '<span>第 ' + (i + 1) + ' 日</span></div>' +
+          TD.series.map(function(s){
+            var v = s.data[i];
+            if (typeof v !== 'number' || !isFinite(v)) return '<div class="tr"><i style="background:' + s.color + '"></i><span>' + s.label + '</span><b class="num">—</b><em></em></div>';
+            var prev = i > 0 ? s.data[i - 1] : 100;
+            var dod = (typeof prev === 'number' && prev) ? (v - prev) / prev * 100 : 0;
+            var mark = i === 0 || typeof prev !== 'number' ? '基准' : (dod >= 0 ? '+' : '−') + Math.abs(dod).toFixed(2) + '%';
+            var cls = i === 0 || typeof prev !== 'number' ? 'neutral' : dod >= 0 ? 'bull' : 'bear';
+            return '<div class="tr"><i style="background:' + s.color + '"></i><span>' + s.label + '</span><b class="num">' + v.toFixed(1) + '</b><em class="num ' + cls + '">' + mark + '</em></div>';
+          }).join('');
+        tip.hidden = false;
+      }
+      moveTip(clientX, clientY);
+    }
+    function hide() {
+      g.style.display = 'none';
+      tip.hidden = true;
+      idx = -1;
+    }
+    svg.addEventListener('pointermove', function(e){ place(e.clientX, e.clientY); });
+    svg.addEventListener('pointerdown', function(e){ place(e.clientX, e.clientY); });
+    svg.addEventListener('pointerleave', function(e){ if (e.pointerType === 'touch') return; hide(); });
+    document.addEventListener('pointerdown', function(e){ if (!plot.contains(e.target)) hide(); });
+  });
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadHistoryDates();
+  const btn = document.querySelector('.refresh-btn');
+  if (btn) {
+    const onHistory = window.location.pathname.indexOf('/history/') >= 0;
+    if (onHistory && !isLocalHost()) btn.style.display = 'none';
+    else if (!refreshAvailable()) btn.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
